@@ -1,0 +1,65 @@
+{
+  "case": "switch",
+  "seed": 17,
+  "transport": "loopback",
+  "valid": true,
+  "trials": [
+    {
+      "complete": true,
+      "missing": [],
+      "wrong_writes": 1,
+      "duplicate_effects": 0,
+      "callback_attempts": 1,
+      "violations": [
+        {
+          "action": "a4",
+          "kind": "wrong_report_write"
+        },
+        {
+          "action": "a4",
+          "kind": "visible_mismatch",
+          "expected": {},
+          "actual": {
+            "M1": [
+              "A",
+              7,
+              "mm"
+            ]
+          }
+        }
+      ],
+      "correct": false,
+      "checkpoints": 6,
+      "mode": "naive",
+      "transport": "loopback",
+      "seed": 17,
+      "state_receipt_latencies_ns": [
+        3018250,
+        2807333,
+        2740709,
+        2458584,
+        2723000
+      ]
+    },
+    {
+      "complete": true,
+      "missing": [],
+      "wrong_writes": 0,
+      "duplicate_effects": 0,
+      "callback_attempts": 1,
+      "violations": [],
+      "correct": true,
+      "checkpoints": 6,
+      "mode": "guarded",
+      "transport": "loopback",
+      "seed": 17,
+      "state_receipt_latencies_ns": [
+        5440791,
+        3822709,
+        3527375,
+        3173083,
+        3677125
+      ]
+    }
+  ]
+}

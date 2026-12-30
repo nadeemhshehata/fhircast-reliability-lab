@@ -1,0 +1,972 @@
+{
+  "case": "switch",
+  "seed": 17,
+  "transport": "loopback",
+  "valid": true,
+  "schedule": [
+    {
+      "action": "a1",
+      "kind": "open",
+      "report": "A",
+      "label": "Open A"
+    },
+    {
+      "action": "a2",
+      "kind": "update",
+      "report": "A",
+      "label": "Save M1 in A; hold display"
+    },
+    {
+      "action": "a3",
+      "kind": "open",
+      "report": "B",
+      "label": "Interrupt with B"
+    },
+    {
+      "action": "a4",
+      "kind": "callback",
+      "source_action": "a2",
+      "label": "Release A's delayed callback"
+    },
+    {
+      "action": "a5",
+      "kind": "close",
+      "report": "B",
+      "label": "Close B"
+    },
+    {
+      "action": "a6",
+      "kind": "open",
+      "report": "A",
+      "label": "Explicitly reopen A"
+    }
+  ],
+  "trials": [
+    {
+      "mode": "naive",
+      "events": [
+        {
+          "phase": "receipt",
+          "action": "a1",
+          "event_id": "evt-a1",
+          "driver_dispatched_ns": 126504042015333,
+          "hub_ack_ns": 126504043293541,
+          "driver_received_ns": 126504045033583,
+          "completion_semantics": "context_committed",
+          "state": {
+            "view": {
+              "topic": "t1",
+              "report": "A",
+              "patient": "P1",
+              "studies": [
+                "S1"
+              ]
+            },
+            "visible": {},
+            "generation": 1,
+            "session": 0,
+            "ready": true,
+            "warning": "",
+            "version": "v-ee069bc99f3a40ffaef1201ea1f5c3f4"
+          }
+        },
+        {
+          "phase": "checkpoint",
+          "action": "a1",
+          "label": "Open A",
+          "state": {
+            "view": {
+              "topic": "t1",
+              "report": "A",
+              "patient": "P1",
+              "studies": [
+                "S1"
+              ]
+            },
+            "visible": {},
+            "generation": 1,
+            "session": 0,
+            "ready": true,
+            "warning": "",
+            "version": "v-ee069bc99f3a40ffaef1201ea1f5c3f4"
+          },
+          "saved": {}
+        },
+        {
+          "phase": "receipt",
+          "action": "a2",
+          "event_id": "evt-a2",
+          "driver_dispatched_ns": 126504045047833,
+          "hub_ack_ns": 126504046180333,
+          "driver_received_ns": 126504047855166,
+          "completion_semantics": "update_staged_not_display_ready",
+          "state": {
+            "view": {
+              "topic": "t1",
+              "report": "A",
+              "patient": "P1",
+              "studies": [
+                "S1"
+              ]
+            },
+            "visible": {},
+            "generation": 1,
+            "session": 0,
+            "ready": true,
+            "warning": "",
+            "version": "v-1ded7ab79fb1429e8cd15bfb03a8c190"
+          }
+        },
+        {
+          "phase": "checkpoint",
+          "action": "a2",
+          "label": "Save M1 in A; hold display",
+          "state": {
+            "view": {
+              "topic": "t1",
+              "report": "A",
+              "patient": "P1",
+              "studies": [
+                "S1"
+              ]
+            },
+            "visible": {},
+            "generation": 1,
+            "session": 0,
+            "ready": true,
+            "warning": "",
+            "version": "v-1ded7ab79fb1429e8cd15bfb03a8c190"
+          },
+          "saved": {
+            "M1": {
+              "measurement": "M1",
+              "value": 7,
+              "unit": "mm",
+              "report": "A",
+              "origin": {
+                "topic": "t1",
+                "report": "A",
+                "patient": "P1",
+                "studies": [
+                  "S1"
+                ]
+              },
+              "resource": {
+                "resourceType": "Observation",
+                "id": "M1",
+                "status": "preliminary",
+                "code": {
+                  "text": "Synthetic length"
+                },
+                "subject": {
+                  "reference": "Patient/P1"
+                },
+                "partOf": [
+                  {
+                    "reference": "ImagingStudy/S1"
+                  }
+                ],
+                "valueQuantity": {
+                  "value": 7,
+                  "unit": "mm"
+                }
+              }
+            }
+          }
+        },
+        {
+          "phase": "receipt",
+          "action": "a3",
+          "event_id": "evt-a3",
+          "driver_dispatched_ns": 126504047872291,
+          "hub_ack_ns": 126504049047333,
+          "driver_received_ns": 126504050613000,
+          "completion_semantics": "context_committed",
+          "state": {
+            "view": {
+              "topic": "t1",
+              "report": "B",
+              "patient": "P1",
+              "studies": [
+                "S2"
+              ]
+            },
+            "visible": {},
+            "generation": 2,
+            "session": 0,
+            "ready": true,
+            "warning": "",
+            "version": "v-7e01f0229e0640fcafea33c21ad5a06d"
+          }
+        },
+        {
+          "phase": "checkpoint",
+          "action": "a3",
+          "label": "Interrupt with B",
+          "state": {
+            "view": {
+              "topic": "t1",
+              "report": "B",
+              "patient": "P1",
+              "studies": [
+                "S2"
+              ]
+            },
+            "visible": {},
+            "generation": 2,
+            "session": 0,
+            "ready": true,
+            "warning": "",
+            "version": "v-7e01f0229e0640fcafea33c21ad5a06d"
+          },
+          "saved": {}
+        },
+        {
+          "phase": "callback",
+          "origin": {
+            "topic": "t1",
+            "report": "A",
+            "patient": "P1",
+            "studies": [
+              "S1"
+            ]
+          },
+          "view": {
+            "topic": "t1",
+            "report": "B",
+            "patient": "P1",
+            "studies": [
+              "S2"
+            ]
+          },
+          "measurement": "M1",
+          "revision": 1,
+          "event_id": "evt-a2",
+          "origin_generation": 1,
+          "view_generation": 2,
+          "result": "applied",
+          "reason": "applied",
+          "action": "a4",
+          "source_action": "a2",
+          "driver_received_ns": 126504050693083
+        },
+        {
+          "phase": "checkpoint",
+          "action": "a4",
+          "label": "Release A's delayed callback",
+          "state": {
+            "view": {
+              "topic": "t1",
+              "report": "B",
+              "patient": "P1",
+              "studies": [
+                "S2"
+              ]
+            },
+            "visible": {
+              "M1": {
+                "measurement": "M1",
+                "value": 7,
+                "unit": "mm",
+                "report": "A",
+                "origin": {
+                  "topic": "t1",
+                  "report": "A",
+                  "patient": "P1",
+                  "studies": [
+                    "S1"
+                  ]
+                },
+                "resource": {
+                  "resourceType": "Observation",
+                  "id": "M1",
+                  "status": "preliminary",
+                  "code": {
+                    "text": "Synthetic length"
+                  },
+                  "subject": {
+                    "reference": "Patient/P1"
+                  },
+                  "partOf": [
+                    {
+                      "reference": "ImagingStudy/S1"
+                    }
+                  ],
+                  "valueQuantity": {
+                    "value": 7,
+                    "unit": "mm"
+                  }
+                }
+              }
+            },
+            "generation": 2,
+            "session": 0,
+            "ready": true,
+            "warning": "",
+            "version": "v-7e01f0229e0640fcafea33c21ad5a06d"
+          },
+          "saved": null
+        },
+        {
+          "phase": "receipt",
+          "action": "a5",
+          "event_id": "evt-a5",
+          "driver_dispatched_ns": 126504050736541,
+          "hub_ack_ns": 126504051670500,
+          "driver_received_ns": 126504053195125,
+          "completion_semantics": "context_committed",
+          "state": {
+            "view": null,
+            "visible": {},
+            "generation": 3,
+            "session": 0,
+            "ready": true,
+            "warning": "",
+            "version": "v-43063f2e9a0e4a699e0988a66ba3e1e4"
+          }
+        },
+        {
+          "phase": "checkpoint",
+          "action": "a5",
+          "label": "Close B",
+          "state": {
+            "view": null,
+            "visible": {},
+            "generation": 3,
+            "session": 0,
+            "ready": true,
+            "warning": "",
+            "version": "v-43063f2e9a0e4a699e0988a66ba3e1e4"
+          },
+          "saved": {}
+        },
+        {
+          "phase": "receipt",
+          "action": "a6",
+          "event_id": "evt-a6",
+          "driver_dispatched_ns": 126504053209041,
+          "hub_ack_ns": 126504054387375,
+          "driver_received_ns": 126504055932041,
+          "completion_semantics": "context_committed",
+          "state": {
+            "view": {
+              "topic": "t1",
+              "report": "A",
+              "patient": "P1",
+              "studies": [
+                "S1"
+              ]
+            },
+            "visible": {
+              "M1": {
+                "measurement": "M1",
+                "value": 7,
+                "unit": "mm",
+                "report": "A",
+                "origin": {
+                  "topic": "t1",
+                  "report": "A",
+                  "patient": "P1",
+                  "studies": [
+                    "S1"
+                  ]
+                },
+                "resource": {
+                  "resourceType": "Observation",
+                  "id": "M1",
+                  "status": "preliminary",
+                  "code": {
+                    "text": "Synthetic length"
+                  },
+                  "subject": {
+                    "reference": "Patient/P1"
+                  },
+                  "partOf": [
+                    {
+                      "reference": "ImagingStudy/S1"
+                    }
+                  ],
+                  "valueQuantity": {
+                    "value": 7,
+                    "unit": "mm"
+                  }
+                }
+              }
+            },
+            "generation": 4,
+            "session": 0,
+            "ready": true,
+            "warning": "",
+            "version": "v-5d919650290a4248a5560109099f2bf2"
+          }
+        },
+        {
+          "phase": "checkpoint",
+          "action": "a6",
+          "label": "Explicitly reopen A",
+          "state": {
+            "view": {
+              "topic": "t1",
+              "report": "A",
+              "patient": "P1",
+              "studies": [
+                "S1"
+              ]
+            },
+            "visible": {
+              "M1": {
+                "measurement": "M1",
+                "value": 7,
+                "unit": "mm",
+                "report": "A",
+                "origin": {
+                  "topic": "t1",
+                  "report": "A",
+                  "patient": "P1",
+                  "studies": [
+                    "S1"
+                  ]
+                },
+                "resource": {
+                  "resourceType": "Observation",
+                  "id": "M1",
+                  "status": "preliminary",
+                  "code": {
+                    "text": "Synthetic length"
+                  },
+                  "subject": {
+                    "reference": "Patient/P1"
+                  },
+                  "partOf": [
+                    {
+                      "reference": "ImagingStudy/S1"
+                    }
+                  ],
+                  "valueQuantity": {
+                    "value": 7,
+                    "unit": "mm"
+                  }
+                }
+              }
+            },
+            "generation": 4,
+            "session": 0,
+            "ready": true,
+            "warning": "",
+            "version": "v-5d919650290a4248a5560109099f2bf2"
+          },
+          "saved": {
+            "M1": {
+              "measurement": "M1",
+              "value": 7,
+              "unit": "mm",
+              "report": "A",
+              "origin": {
+                "topic": "t1",
+                "report": "A",
+                "patient": "P1",
+                "studies": [
+                  "S1"
+                ]
+              },
+              "resource": {
+                "resourceType": "Observation",
+                "id": "M1",
+                "status": "preliminary",
+                "code": {
+                  "text": "Synthetic length"
+                },
+                "subject": {
+                  "reference": "Patient/P1"
+                },
+                "partOf": [
+                  {
+                    "reference": "ImagingStudy/S1"
+                  }
+                ],
+                "valueQuantity": {
+                  "value": 7,
+                  "unit": "mm"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "summary": {
+        "complete": true,
+        "missing": [],
+        "wrong_writes": 1,
+        "duplicate_effects": 0,
+        "callback_attempts": 1,
+        "violations": [
+          {
+            "action": "a4",
+            "kind": "wrong_report_write"
+          },
+          {
+            "action": "a4",
+            "kind": "visible_mismatch",
+            "expected": {},
+            "actual": {
+              "M1": [
+                "A",
+                7,
+                "mm"
+              ]
+            }
+          }
+        ],
+        "correct": false,
+        "checkpoints": 6,
+        "mode": "naive",
+        "transport": "loopback",
+        "seed": 17,
+        "state_receipt_latencies_ns": [
+          3018250,
+          2807333,
+          2740709,
+          2458584,
+          2723000
+        ]
+      }
+    },
+    {
+      "mode": "guarded",
+      "events": [
+        {
+          "phase": "receipt",
+          "action": "a1",
+          "event_id": "evt-a1",
+          "driver_dispatched_ns": 126504239652375,
+          "hub_ack_ns": 126504242861666,
+          "driver_received_ns": 126504245093166,
+          "completion_semantics": "context_committed",
+          "state": {
+            "view": {
+              "topic": "t1",
+              "report": "A",
+              "patient": "P1",
+              "studies": [
+                "S1"
+              ]
+            },
+            "visible": {},
+            "generation": 1,
+            "session": 0,
+            "ready": true,
+            "warning": "",
+            "version": "v-80b2a28df2a9473d831779159bd93225"
+          }
+        },
+        {
+          "phase": "checkpoint",
+          "action": "a1",
+          "label": "Open A",
+          "state": {
+            "view": {
+              "topic": "t1",
+              "report": "A",
+              "patient": "P1",
+              "studies": [
+                "S1"
+              ]
+            },
+            "visible": {},
+            "generation": 1,
+            "session": 0,
+            "ready": true,
+            "warning": "",
+            "version": "v-80b2a28df2a9473d831779159bd93225"
+          },
+          "saved": {}
+        },
+        {
+          "phase": "receipt",
+          "action": "a2",
+          "event_id": "evt-a2",
+          "driver_dispatched_ns": 126504245114541,
+          "hub_ack_ns": 126504246787750,
+          "driver_received_ns": 126504248937250,
+          "completion_semantics": "update_staged_not_display_ready",
+          "state": {
+            "view": {
+              "topic": "t1",
+              "report": "A",
+              "patient": "P1",
+              "studies": [
+                "S1"
+              ]
+            },
+            "visible": {},
+            "generation": 1,
+            "session": 0,
+            "ready": true,
+            "warning": "",
+            "version": "v-d062af6962be4438b8af0368d4bbd81d"
+          }
+        },
+        {
+          "phase": "checkpoint",
+          "action": "a2",
+          "label": "Save M1 in A; hold display",
+          "state": {
+            "view": {
+              "topic": "t1",
+              "report": "A",
+              "patient": "P1",
+              "studies": [
+                "S1"
+              ]
+            },
+            "visible": {},
+            "generation": 1,
+            "session": 0,
+            "ready": true,
+            "warning": "",
+            "version": "v-d062af6962be4438b8af0368d4bbd81d"
+          },
+          "saved": {
+            "M1": {
+              "measurement": "M1",
+              "value": 7,
+              "unit": "mm",
+              "report": "A",
+              "origin": {
+                "topic": "t1",
+                "report": "A",
+                "patient": "P1",
+                "studies": [
+                  "S1"
+                ]
+              },
+              "resource": {
+                "resourceType": "Observation",
+                "id": "M1",
+                "status": "preliminary",
+                "code": {
+                  "text": "Synthetic length"
+                },
+                "subject": {
+                  "reference": "Patient/P1"
+                },
+                "partOf": [
+                  {
+                    "reference": "ImagingStudy/S1"
+                  }
+                ],
+                "valueQuantity": {
+                  "value": 7,
+                  "unit": "mm"
+                }
+              }
+            }
+          }
+        },
+        {
+          "phase": "receipt",
+          "action": "a3",
+          "event_id": "evt-a3",
+          "driver_dispatched_ns": 126504248962125,
+          "hub_ack_ns": 126504250452000,
+          "driver_received_ns": 126504252489500,
+          "completion_semantics": "context_committed",
+          "state": {
+            "view": {
+              "topic": "t1",
+              "report": "B",
+              "patient": "P1",
+              "studies": [
+                "S2"
+              ]
+            },
+            "visible": {},
+            "generation": 2,
+            "session": 0,
+            "ready": true,
+            "warning": "",
+            "version": "v-fa7fea73d5ad454a9afc80b7d72923fe"
+          }
+        },
+        {
+          "phase": "checkpoint",
+          "action": "a3",
+          "label": "Interrupt with B",
+          "state": {
+            "view": {
+              "topic": "t1",
+              "report": "B",
+              "patient": "P1",
+              "studies": [
+                "S2"
+              ]
+            },
+            "visible": {},
+            "generation": 2,
+            "session": 0,
+            "ready": true,
+            "warning": "",
+            "version": "v-fa7fea73d5ad454a9afc80b7d72923fe"
+          },
+          "saved": {}
+        },
+        {
+          "phase": "callback",
+          "origin": {
+            "topic": "t1",
+            "report": "A",
+            "patient": "P1",
+            "studies": [
+              "S1"
+            ]
+          },
+          "view": {
+            "topic": "t1",
+            "report": "B",
+            "patient": "P1",
+            "studies": [
+              "S2"
+            ]
+          },
+          "measurement": "M1",
+          "revision": 1,
+          "event_id": "evt-a2",
+          "origin_generation": 1,
+          "view_generation": 2,
+          "result": "blocked",
+          "reason": "view_changed",
+          "action": "a4",
+          "source_action": "a2",
+          "driver_received_ns": 126504252575791
+        },
+        {
+          "phase": "checkpoint",
+          "action": "a4",
+          "label": "Release A's delayed callback",
+          "state": {
+            "view": {
+              "topic": "t1",
+              "report": "B",
+              "patient": "P1",
+              "studies": [
+                "S2"
+              ]
+            },
+            "visible": {},
+            "generation": 2,
+            "session": 0,
+            "ready": true,
+            "warning": "",
+            "version": "v-fa7fea73d5ad454a9afc80b7d72923fe"
+          },
+          "saved": null
+        },
+        {
+          "phase": "receipt",
+          "action": "a5",
+          "event_id": "evt-a5",
+          "driver_dispatched_ns": 126504252618458,
+          "hub_ack_ns": 126504253905875,
+          "driver_received_ns": 126504255791541,
+          "completion_semantics": "context_committed",
+          "state": {
+            "view": null,
+            "visible": {},
+            "generation": 3,
+            "session": 0,
+            "ready": true,
+            "warning": "",
+            "version": "v-39d743625545443ab6b3cca51fc250c8"
+          }
+        },
+        {
+          "phase": "checkpoint",
+          "action": "a5",
+          "label": "Close B",
+          "state": {
+            "view": null,
+            "visible": {},
+            "generation": 3,
+            "session": 0,
+            "ready": true,
+            "warning": "",
+            "version": "v-39d743625545443ab6b3cca51fc250c8"
+          },
+          "saved": {}
+        },
+        {
+          "phase": "receipt",
+          "action": "a6",
+          "event_id": "evt-a6",
+          "driver_dispatched_ns": 126504255811291,
+          "hub_ack_ns": 126504257457583,
+          "driver_received_ns": 126504259488416,
+          "completion_semantics": "context_committed",
+          "state": {
+            "view": {
+              "topic": "t1",
+              "report": "A",
+              "patient": "P1",
+              "studies": [
+                "S1"
+              ]
+            },
+            "visible": {
+              "M1": {
+                "measurement": "M1",
+                "value": 7,
+                "unit": "mm",
+                "report": "A",
+                "origin": {
+                  "topic": "t1",
+                  "report": "A",
+                  "patient": "P1",
+                  "studies": [
+                    "S1"
+                  ]
+                },
+                "resource": {
+                  "resourceType": "Observation",
+                  "id": "M1",
+                  "status": "preliminary",
+                  "code": {
+                    "text": "Synthetic length"
+                  },
+                  "subject": {
+                    "reference": "Patient/P1"
+                  },
+                  "partOf": [
+                    {
+                      "reference": "ImagingStudy/S1"
+                    }
+                  ],
+                  "valueQuantity": {
+                    "value": 7,
+                    "unit": "mm"
+                  }
+                }
+              }
+            },
+            "generation": 4,
+            "session": 0,
+            "ready": true,
+            "warning": "",
+            "version": "v-2770f42c8ee642b1a518bd3534795825"
+          }
+        },
+        {
+          "phase": "checkpoint",
+          "action": "a6",
+          "label": "Explicitly reopen A",
+          "state": {
+            "view": {
+              "topic": "t1",
+              "report": "A",
+              "patient": "P1",
+              "studies": [
+                "S1"
+              ]
+            },
+            "visible": {
+              "M1": {
+                "measurement": "M1",
+                "value": 7,
+                "unit": "mm",
+                "report": "A",
+                "origin": {
+                  "topic": "t1",
+                  "report": "A",
+                  "patient": "P1",
+                  "studies": [
+                    "S1"
+                  ]
+                },
+                "resource": {
+                  "resourceType": "Observation",
+                  "id": "M1",
+                  "status": "preliminary",
+                  "code": {
+                    "text": "Synthetic length"
+                  },
+                  "subject": {
+                    "reference": "Patient/P1"
+                  },
+                  "partOf": [
+                    {
+                      "reference": "ImagingStudy/S1"
+                    }
+                  ],
+                  "valueQuantity": {
+                    "value": 7,
+                    "unit": "mm"
+                  }
+                }
+              }
+            },
+            "generation": 4,
+            "session": 0,
+            "ready": true,
+            "warning": "",
+            "version": "v-2770f42c8ee642b1a518bd3534795825"
+          },
+          "saved": {
+            "M1": {
+              "measurement": "M1",
+              "value": 7,
+              "unit": "mm",
+              "report": "A",
+              "origin": {
+                "topic": "t1",
+                "report": "A",
+                "patient": "P1",
+                "studies": [
+                  "S1"
+                ]
+              },
+              "resource": {
+                "resourceType": "Observation",
+                "id": "M1",
+                "status": "preliminary",
+                "code": {
+                  "text": "Synthetic length"
+                },
+                "subject": {
+                  "reference": "Patient/P1"
+                },
+                "partOf": [
+                  {
+                    "reference": "ImagingStudy/S1"
+                  }
+                ],
+                "valueQuantity": {
+                  "value": 7,
+                  "unit": "mm"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "summary": {
+        "complete": true,
+        "missing": [],
+        "wrong_writes": 0,
+        "duplicate_effects": 0,
+        "callback_attempts": 1,
+        "violations": [],
+        "correct": true,
+        "checkpoints": 6,
+        "mode": "guarded",
+        "transport": "loopback",
+        "seed": 17,
+        "state_receipt_latencies_ns": [
+          5440791,
+          3822709,
+          3527375,
+          3173083,
+          3677125
+        ]
+      }
+    }
+  ]
+}

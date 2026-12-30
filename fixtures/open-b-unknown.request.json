@@ -1,0 +1,90 @@
+{
+  "id": "evt-4",
+  "timestamp": "2026-01-01T00:00:04Z",
+  "event": {
+    "hub.topic": "t1",
+    "hub.event": "DiagnosticReport-open",
+    "context": [
+      {
+        "key": "report",
+        "resource": {
+          "resourceType": "DiagnosticReport",
+          "id": "B",
+          "status": "unknown",
+          "code": {
+            "text": "Synthetic report"
+          },
+          "identifier": [
+            {
+              "system": "urn:example:lab:report",
+              "value": "B"
+            }
+          ],
+          "subject": {
+            "reference": "Patient/P1"
+          },
+          "basedOn": [
+            {
+              "type": "ServiceRequest",
+              "identifier": {
+                "type": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                      "code": "ACSN"
+                    }
+                  ]
+                },
+                "system": "urn:example:lab:accession",
+                "value": "UNKNOWN"
+              }
+            }
+          ],
+          "imagingStudy": [
+            {
+              "reference": "ImagingStudy/S2"
+            }
+          ]
+        }
+      },
+      {
+        "key": "patient",
+        "resource": {
+          "resourceType": "Patient",
+          "id": "P1",
+          "identifier": [
+            {
+              "system": "urn:example:lab:patient",
+              "value": "P1"
+            }
+          ]
+        }
+      },
+      {
+        "key": "study",
+        "resource": {
+          "resourceType": "ImagingStudy",
+          "id": "S2",
+          "status": "unknown",
+          "subject": {
+            "reference": "Patient/P1"
+          },
+          "identifier": [
+            {
+              "type": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                    "code": "ACSN"
+                  }
+                ]
+              },
+              "system": "urn:example:lab:accession",
+              "value": "UNKNOWN"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

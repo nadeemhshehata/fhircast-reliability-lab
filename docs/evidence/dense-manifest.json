@@ -1,0 +1,28 @@
+{
+  "source_sha256": "c5eb00c6bf6026e9d9f7b18bc9b9d46109509ac4f3838d456774344e647a6c03",
+  "started_utc": "2026-12-30T11:47:49.523244+00:00",
+  "command": "python -m sync_lab benchmark --sessions 1,10,50 --seeds 17,23,31 --scenarios clean,delayed,disconnect --duration 0.8 --spacing 0.1 --output runs/load-matrix",
+  "source_revision": null,
+  "dirty": null,
+  "python": "3.11.9",
+  "os": "Darwin",
+  "machine_class": "arm64",
+  "logical_cpus": 12,
+  "dependencies": {
+    "fastapi": "0.115.14",
+    "uvicorn": "0.34.3",
+    "httpx": "0.28.1",
+    "websockets": "15.0.1"
+  },
+  "settings": {
+    "command": "benchmark",
+    "sessions": "1,10,50",
+    "seeds": "17,23,31",
+    "scenarios": "clean,delayed,disconnect",
+    "duration": 0.8,
+    "spacing": 0.1,
+    "output": "runs/load-matrix"
+  },
+  "timing": "driver HTTP dispatch through WS state application and HTTP observer return/verification; single-process components; browser paint excluded",
+  "source_archive_sha256": "90a241f43575b2e25aeb24b21893fb3a8b6eb7997daffa072ff0eee7cd5ee158"
+}

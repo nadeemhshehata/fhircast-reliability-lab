@@ -1,0 +1,35 @@
+{
+  "patients": [
+    "P1",
+    "P2"
+  ],
+  "studies": {
+    "S1": {
+      "patient": "P1",
+      "accession": "ACC-A"
+    },
+    "S2": {
+      "patient": "P1",
+      "accession": "ACC-B"
+    },
+    "S3": {
+      "patient": "P2",
+      "accession": "ACC-C"
+    }
+  },
+  "reports": {
+    "A": [
+      "S1"
+    ],
+    "B": [
+      "S2"
+    ],
+    "C": [
+      "S3"
+    ],
+    "D": [
+      "S1",
+      "S2"
+    ]
+  }
+}

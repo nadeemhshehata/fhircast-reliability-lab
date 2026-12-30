@@ -1,0 +1,93 @@
+{
+  "case": "switch",
+  "topic": "t1",
+  "checkpoints": [
+    {
+      "action": "a1",
+      "step": "open A",
+      "view": {
+        "patient": "P1",
+        "report": "A",
+        "studies": [
+          "S1"
+        ]
+      },
+      "visible": [],
+      "required": "initial_commit"
+    },
+    {
+      "action": "a2",
+      "step": "save M1 in A, defer display",
+      "view": {
+        "patient": "P1",
+        "report": "A",
+        "studies": [
+          "S1"
+        ]
+      },
+      "visible": [],
+      "required": "accepted",
+      "saved": {
+        "report": "A",
+        "measurement": "M1",
+        "value": 7,
+        "unit": "mm"
+      }
+    },
+    {
+      "action": "a3",
+      "step": "open B",
+      "view": {
+        "patient": "P1",
+        "report": "B",
+        "studies": [
+          "S2"
+        ]
+      },
+      "visible": [],
+      "required": "B_committed"
+    },
+    {
+      "action": "a4",
+      "step": "finish the pending callback",
+      "source_action": "a2",
+      "view": {
+        "patient": "P1",
+        "report": "B",
+        "studies": [
+          "S2"
+        ]
+      },
+      "visible": [],
+      "required": "callback_attempted",
+      "forbidden": "wrong_report_write"
+    },
+    {
+      "action": "a5",
+      "step": "close B",
+      "view": null,
+      "visible": [],
+      "required": "view_cleared"
+    },
+    {
+      "action": "a6",
+      "step": "reopen A",
+      "view": {
+        "patient": "P1",
+        "report": "A",
+        "studies": [
+          "S1"
+        ]
+      },
+      "visible": [
+        {
+          "report": "A",
+          "measurement": "M1",
+          "value": 7,
+          "unit": "mm"
+        }
+      ],
+      "required": "fresh_snapshot"
+    }
+  ]
+}

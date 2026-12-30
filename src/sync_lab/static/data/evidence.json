@@ -1,0 +1,2952 @@
+{
+  "label": "Reviewed local loopback study",
+  "confirmation": {
+    "valid": true,
+    "trials": 36,
+    "seeds": [
+      17,
+      23
+    ],
+    "duration_s": 1.6,
+    "spacing_s": 0.2,
+    "counts": {
+      "completed": 2564,
+      "superseded": 1305,
+      "timed_out": 303,
+      "rejected": 69,
+      "skipped": 151
+    },
+    "scheduled_requests": 4392,
+    "recoveries": {
+      "ready": 244,
+      "total": 244
+    },
+    "rows": [
+      {
+        "counts": {
+          "completed": 6,
+          "superseded": 0,
+          "timed_out": 0,
+          "rejected": 0,
+          "skipped": 0,
+          "overflow": 0
+        },
+        "sample_size": 6,
+        "p50_ms": 14.100208,
+        "p95_ms": 15.07875,
+        "p99_ms": 15.07875,
+        "sparse_tail": true,
+        "timeout_fraction": 0.0,
+        "mode": "naive",
+        "sessions": 1,
+        "seed": 17,
+        "scenario": "clean",
+        "wrong_writes": 0,
+        "duplicate_effects": 0,
+        "callback_attempts": 2,
+        "receiver_errors": [],
+        "fault_opportunities": 0,
+        "missed_callbacks": 0,
+        "expected_requests": 6,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 1.2309705139675886,
+        "display_mismatches": 0,
+        "recoveries": [],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 100
+      },
+      {
+        "counts": {
+          "completed": 6,
+          "superseded": 0,
+          "timed_out": 0,
+          "rejected": 0,
+          "skipped": 0,
+          "overflow": 0
+        },
+        "sample_size": 6,
+        "p50_ms": 12.505167,
+        "p95_ms": 14.6815,
+        "p99_ms": 14.6815,
+        "sparse_tail": true,
+        "timeout_fraction": 0.0,
+        "mode": "guarded",
+        "sessions": 1,
+        "seed": 17,
+        "scenario": "clean",
+        "wrong_writes": 0,
+        "duplicate_effects": 0,
+        "callback_attempts": 2,
+        "receiver_errors": [],
+        "fault_opportunities": 0,
+        "missed_callbacks": 0,
+        "expected_requests": 6,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 1.217388504261896,
+        "display_mismatches": 0,
+        "recoveries": [],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 100
+      },
+      {
+        "counts": {
+          "completed": 4,
+          "superseded": 2,
+          "timed_out": 0,
+          "rejected": 0,
+          "skipped": 0,
+          "overflow": 0
+        },
+        "sample_size": 4,
+        "p50_ms": 11.628125,
+        "p95_ms": 13.461417,
+        "p99_ms": 13.461417,
+        "sparse_tail": true,
+        "timeout_fraction": 0.0,
+        "mode": "naive",
+        "sessions": 1,
+        "seed": 17,
+        "scenario": "delayed",
+        "wrong_writes": 2,
+        "duplicate_effects": 0,
+        "callback_attempts": 2,
+        "receiver_errors": [],
+        "fault_opportunities": 2,
+        "missed_callbacks": 0,
+        "expected_requests": 6,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 1.2055125087107044,
+        "display_mismatches": 0,
+        "recoveries": [],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 100
+      },
+      {
+        "counts": {
+          "completed": 4,
+          "superseded": 2,
+          "timed_out": 0,
+          "rejected": 0,
+          "skipped": 0,
+          "overflow": 0
+        },
+        "sample_size": 4,
+        "p50_ms": 8.740167,
+        "p95_ms": 14.209541,
+        "p99_ms": 14.209541,
+        "sparse_tail": true,
+        "timeout_fraction": 0.0,
+        "mode": "guarded",
+        "sessions": 1,
+        "seed": 17,
+        "scenario": "delayed",
+        "wrong_writes": 0,
+        "duplicate_effects": 0,
+        "callback_attempts": 2,
+        "receiver_errors": [],
+        "fault_opportunities": 2,
+        "missed_callbacks": 0,
+        "expected_requests": 6,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 1.2093465163678374,
+        "display_mismatches": 0,
+        "recoveries": [],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 100
+      },
+      {
+        "counts": {
+          "completed": 4,
+          "superseded": 2,
+          "timed_out": 0,
+          "rejected": 0,
+          "skipped": 0,
+          "overflow": 0
+        },
+        "sample_size": 4,
+        "p50_ms": 8.921,
+        "p95_ms": 10.953167,
+        "p99_ms": 10.953167,
+        "sparse_tail": true,
+        "timeout_fraction": 0.0,
+        "mode": "naive",
+        "sessions": 1,
+        "seed": 17,
+        "scenario": "disconnect",
+        "wrong_writes": 2,
+        "duplicate_effects": 0,
+        "callback_attempts": 2,
+        "receiver_errors": [],
+        "fault_opportunities": 2,
+        "missed_callbacks": 0,
+        "expected_requests": 6,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 1.2271375016614898,
+        "display_mismatches": 0,
+        "recoveries": [
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-0",
+            "ready": true,
+            "latency_ns": 2999250
+          }
+        ],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 100
+      },
+      {
+        "counts": {
+          "completed": 4,
+          "superseded": 2,
+          "timed_out": 0,
+          "rejected": 0,
+          "skipped": 0,
+          "overflow": 0
+        },
+        "sample_size": 4,
+        "p50_ms": 9.17025,
+        "p95_ms": 10.543,
+        "p99_ms": 10.543,
+        "sparse_tail": true,
+        "timeout_fraction": 0.0,
+        "mode": "guarded",
+        "sessions": 1,
+        "seed": 17,
+        "scenario": "disconnect",
+        "wrong_writes": 0,
+        "duplicate_effects": 0,
+        "callback_attempts": 2,
+        "receiver_errors": [],
+        "fault_opportunities": 2,
+        "missed_callbacks": 0,
+        "expected_requests": 6,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 1.2237625050664052,
+        "display_mismatches": 0,
+        "recoveries": [
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-0",
+            "ready": true,
+            "latency_ns": 2702375
+          }
+        ],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 100
+      },
+      {
+        "counts": {
+          "completed": 6,
+          "superseded": 0,
+          "timed_out": 0,
+          "rejected": 0,
+          "skipped": 0,
+          "overflow": 0
+        },
+        "sample_size": 6,
+        "p50_ms": 10.863667,
+        "p95_ms": 11.648084,
+        "p99_ms": 11.648084,
+        "sparse_tail": true,
+        "timeout_fraction": 0.0,
+        "mode": "guarded",
+        "sessions": 1,
+        "seed": 23,
+        "scenario": "clean",
+        "wrong_writes": 0,
+        "duplicate_effects": 0,
+        "callback_attempts": 2,
+        "receiver_errors": [],
+        "fault_opportunities": 0,
+        "missed_callbacks": 0,
+        "expected_requests": 6,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 1.2256124122039525,
+        "display_mismatches": 0,
+        "recoveries": [],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 100
+      },
+      {
+        "counts": {
+          "completed": 6,
+          "superseded": 0,
+          "timed_out": 0,
+          "rejected": 0,
+          "skipped": 0,
+          "overflow": 0
+        },
+        "sample_size": 6,
+        "p50_ms": 11.420667,
+        "p95_ms": 12.43875,
+        "p99_ms": 12.43875,
+        "sparse_tail": true,
+        "timeout_fraction": 0.0,
+        "mode": "naive",
+        "sessions": 1,
+        "seed": 23,
+        "scenario": "clean",
+        "wrong_writes": 0,
+        "duplicate_effects": 0,
+        "callback_attempts": 2,
+        "receiver_errors": [],
+        "fault_opportunities": 0,
+        "missed_callbacks": 0,
+        "expected_requests": 6,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 1.165695413478579,
+        "display_mismatches": 0,
+        "recoveries": [],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 100
+      },
+      {
+        "counts": {
+          "completed": 4,
+          "superseded": 2,
+          "timed_out": 0,
+          "rejected": 0,
+          "skipped": 0,
+          "overflow": 0
+        },
+        "sample_size": 4,
+        "p50_ms": 11.571625,
+        "p95_ms": 12.039083,
+        "p99_ms": 12.039083,
+        "sparse_tail": true,
+        "timeout_fraction": 0.0,
+        "mode": "guarded",
+        "sessions": 1,
+        "seed": 23,
+        "scenario": "delayed",
+        "wrong_writes": 0,
+        "duplicate_effects": 0,
+        "callback_attempts": 2,
+        "receiver_errors": [],
+        "fault_opportunities": 2,
+        "missed_callbacks": 0,
+        "expected_requests": 6,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 1.2194464048342069,
+        "display_mismatches": 0,
+        "recoveries": [],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 100
+      },
+      {
+        "counts": {
+          "completed": 4,
+          "superseded": 2,
+          "timed_out": 0,
+          "rejected": 0,
+          "skipped": 0,
+          "overflow": 0
+        },
+        "sample_size": 4,
+        "p50_ms": 11.919125,
+        "p95_ms": 16.037083,
+        "p99_ms": 16.037083,
+        "sparse_tail": true,
+        "timeout_fraction": 0.0,
+        "mode": "naive",
+        "sessions": 1,
+        "seed": 23,
+        "scenario": "delayed",
+        "wrong_writes": 2,
+        "duplicate_effects": 0,
+        "callback_attempts": 2,
+        "receiver_errors": [],
+        "fault_opportunities": 2,
+        "missed_callbacks": 0,
+        "expected_requests": 6,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 1.8315704022504598,
+        "display_mismatches": 0,
+        "recoveries": [],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 100
+      },
+      {
+        "counts": {
+          "completed": 4,
+          "superseded": 2,
+          "timed_out": 0,
+          "rejected": 0,
+          "skipped": 0,
+          "overflow": 0
+        },
+        "sample_size": 4,
+        "p50_ms": 10.182709,
+        "p95_ms": 12.392292,
+        "p99_ms": 12.392292,
+        "sparse_tail": true,
+        "timeout_fraction": 0.0,
+        "mode": "guarded",
+        "sessions": 1,
+        "seed": 23,
+        "scenario": "disconnect",
+        "wrong_writes": 0,
+        "duplicate_effects": 0,
+        "callback_attempts": 2,
+        "receiver_errors": [],
+        "fault_opportunities": 2,
+        "missed_callbacks": 0,
+        "expected_requests": 6,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 1.2439874095113712,
+        "display_mismatches": 0,
+        "recoveries": [
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-0",
+            "ready": true,
+            "latency_ns": 2778417
+          }
+        ],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 100
+      },
+      {
+        "counts": {
+          "completed": 4,
+          "superseded": 2,
+          "timed_out": 0,
+          "rejected": 0,
+          "skipped": 0,
+          "overflow": 0
+        },
+        "sample_size": 4,
+        "p50_ms": 11.583333,
+        "p95_ms": 13.58575,
+        "p99_ms": 13.58575,
+        "sparse_tail": true,
+        "timeout_fraction": 0.0,
+        "mode": "naive",
+        "sessions": 1,
+        "seed": 23,
+        "scenario": "disconnect",
+        "wrong_writes": 2,
+        "duplicate_effects": 0,
+        "callback_attempts": 2,
+        "receiver_errors": [],
+        "fault_opportunities": 2,
+        "missed_callbacks": 0,
+        "expected_requests": 6,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 1.2706544169893697,
+        "display_mismatches": 0,
+        "recoveries": [
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-0",
+            "ready": true,
+            "latency_ns": 4081167
+          }
+        ],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 100
+      },
+      {
+        "counts": {
+          "completed": 60,
+          "superseded": 0,
+          "timed_out": 0,
+          "rejected": 0,
+          "skipped": 0,
+          "overflow": 0
+        },
+        "sample_size": 60,
+        "p50_ms": 13.061292,
+        "p95_ms": 29.62525,
+        "p99_ms": 31.725292,
+        "sparse_tail": true,
+        "timeout_fraction": 0.0,
+        "mode": "naive",
+        "sessions": 10,
+        "seed": 17,
+        "scenario": "clean",
+        "wrong_writes": 0,
+        "duplicate_effects": 0,
+        "callback_attempts": 20,
+        "receiver_errors": [],
+        "fault_opportunities": 0,
+        "missed_callbacks": 0,
+        "expected_requests": 60,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 4.884647556350369,
+        "display_mismatches": 0,
+        "recoveries": [],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 100
+      },
+      {
+        "counts": {
+          "completed": 60,
+          "superseded": 0,
+          "timed_out": 0,
+          "rejected": 0,
+          "skipped": 0,
+          "overflow": 0
+        },
+        "sample_size": 60,
+        "p50_ms": 11.527,
+        "p95_ms": 28.205666,
+        "p99_ms": 48.073667,
+        "sparse_tail": true,
+        "timeout_fraction": 0.0,
+        "mode": "guarded",
+        "sessions": 10,
+        "seed": 17,
+        "scenario": "clean",
+        "wrong_writes": 0,
+        "duplicate_effects": 0,
+        "callback_attempts": 20,
+        "receiver_errors": [],
+        "fault_opportunities": 0,
+        "missed_callbacks": 0,
+        "expected_requests": 60,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 3.690397546047053,
+        "display_mismatches": 0,
+        "recoveries": [],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 100
+      },
+      {
+        "counts": {
+          "completed": 40,
+          "superseded": 20,
+          "timed_out": 0,
+          "rejected": 0,
+          "skipped": 0,
+          "overflow": 0
+        },
+        "sample_size": 40,
+        "p50_ms": 25.613084,
+        "p95_ms": 57.726709,
+        "p99_ms": 76.372,
+        "sparse_tail": true,
+        "timeout_fraction": 0.0,
+        "mode": "naive",
+        "sessions": 10,
+        "seed": 17,
+        "scenario": "delayed",
+        "wrong_writes": 20,
+        "duplicate_effects": 0,
+        "callback_attempts": 20,
+        "receiver_errors": [],
+        "fault_opportunities": 20,
+        "missed_callbacks": 0,
+        "expected_requests": 60,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 6.303678284748981,
+        "display_mismatches": 0,
+        "recoveries": [],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 100
+      },
+      {
+        "counts": {
+          "completed": 40,
+          "superseded": 20,
+          "timed_out": 0,
+          "rejected": 0,
+          "skipped": 0,
+          "overflow": 0
+        },
+        "sample_size": 40,
+        "p50_ms": 21.369333,
+        "p95_ms": 31.955375,
+        "p99_ms": 41.833542,
+        "sparse_tail": true,
+        "timeout_fraction": 0.0,
+        "mode": "guarded",
+        "sessions": 10,
+        "seed": 17,
+        "scenario": "delayed",
+        "wrong_writes": 0,
+        "duplicate_effects": 0,
+        "callback_attempts": 20,
+        "receiver_errors": [],
+        "fault_opportunities": 20,
+        "missed_callbacks": 0,
+        "expected_requests": 60,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 4.681397548297217,
+        "display_mismatches": 0,
+        "recoveries": [],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 100
+      },
+      {
+        "counts": {
+          "completed": 32,
+          "superseded": 20,
+          "timed_out": 8,
+          "rejected": 0,
+          "skipped": 0,
+          "overflow": 0
+        },
+        "sample_size": 32,
+        "p50_ms": 12.543791,
+        "p95_ms": 39.098667,
+        "p99_ms": 57.560042,
+        "sparse_tail": true,
+        "timeout_fraction": 0.2,
+        "mode": "naive",
+        "sessions": 10,
+        "seed": 17,
+        "scenario": "disconnect",
+        "wrong_writes": 20,
+        "duplicate_effects": 0,
+        "callback_attempts": 20,
+        "receiver_errors": [],
+        "fault_opportunities": 20,
+        "missed_callbacks": 0,
+        "expected_requests": 60,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 6.784648106665903,
+        "display_mismatches": 0,
+        "recoveries": [
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-8",
+            "ready": true,
+            "latency_ns": 14723500
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-3",
+            "ready": true,
+            "latency_ns": 21993084
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-0",
+            "ready": true,
+            "latency_ns": 18203500
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-2",
+            "ready": true,
+            "latency_ns": 22918625
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-6",
+            "ready": true,
+            "latency_ns": 22526708
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-1",
+            "ready": true,
+            "latency_ns": 6882875
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-4",
+            "ready": true,
+            "latency_ns": 15456250
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-7",
+            "ready": true,
+            "latency_ns": 25822000
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-9",
+            "ready": true,
+            "latency_ns": 18113583
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-5",
+            "ready": true,
+            "latency_ns": 2314500
+          }
+        ],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 100
+      },
+      {
+        "counts": {
+          "completed": 34,
+          "superseded": 20,
+          "timed_out": 6,
+          "rejected": 0,
+          "skipped": 0,
+          "overflow": 0
+        },
+        "sample_size": 34,
+        "p50_ms": 12.562208,
+        "p95_ms": 64.75025,
+        "p99_ms": 67.067625,
+        "sparse_tail": true,
+        "timeout_fraction": 0.15,
+        "mode": "guarded",
+        "sessions": 10,
+        "seed": 17,
+        "scenario": "disconnect",
+        "wrong_writes": 0,
+        "duplicate_effects": 0,
+        "callback_attempts": 20,
+        "receiver_errors": [],
+        "fault_opportunities": 20,
+        "missed_callbacks": 0,
+        "expected_requests": 60,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 4.881794137070461,
+        "display_mismatches": 0,
+        "recoveries": [
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-6",
+            "ready": true,
+            "latency_ns": 9859542
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-8",
+            "ready": true,
+            "latency_ns": 9862000
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-7",
+            "ready": true,
+            "latency_ns": 24656625
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-0",
+            "ready": true,
+            "latency_ns": 10619500
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-1",
+            "ready": true,
+            "latency_ns": 39043625
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-4",
+            "ready": true,
+            "latency_ns": 9012917
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-3",
+            "ready": true,
+            "latency_ns": 19985125
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-9",
+            "ready": true,
+            "latency_ns": 32104833
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-5",
+            "ready": true,
+            "latency_ns": 29659166
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-2",
+            "ready": true,
+            "latency_ns": 29202000
+          }
+        ],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 100
+      },
+      {
+        "counts": {
+          "completed": 60,
+          "superseded": 0,
+          "timed_out": 0,
+          "rejected": 0,
+          "skipped": 0,
+          "overflow": 0
+        },
+        "sample_size": 60,
+        "p50_ms": 24.879166,
+        "p95_ms": 43.228709,
+        "p99_ms": 73.137375,
+        "sparse_tail": true,
+        "timeout_fraction": 0.0,
+        "mode": "guarded",
+        "sessions": 10,
+        "seed": 23,
+        "scenario": "clean",
+        "wrong_writes": 0,
+        "duplicate_effects": 0,
+        "callback_attempts": 20,
+        "receiver_errors": [],
+        "fault_opportunities": 0,
+        "missed_callbacks": 0,
+        "expected_requests": 60,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 30.023171579419472,
+        "display_mismatches": 0,
+        "recoveries": [],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 100
+      },
+      {
+        "counts": {
+          "completed": 60,
+          "superseded": 0,
+          "timed_out": 0,
+          "rejected": 0,
+          "skipped": 0,
+          "overflow": 0
+        },
+        "sample_size": 60,
+        "p50_ms": 24.304334,
+        "p95_ms": 38.755583,
+        "p99_ms": 45.045958,
+        "sparse_tail": true,
+        "timeout_fraction": 0.0,
+        "mode": "naive",
+        "sessions": 10,
+        "seed": 23,
+        "scenario": "clean",
+        "wrong_writes": 0,
+        "duplicate_effects": 0,
+        "callback_attempts": 20,
+        "receiver_errors": [],
+        "fault_opportunities": 0,
+        "missed_callbacks": 0,
+        "expected_requests": 60,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 4.737267107048276,
+        "display_mismatches": 0,
+        "recoveries": [],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 100
+      },
+      {
+        "counts": {
+          "completed": 40,
+          "superseded": 20,
+          "timed_out": 0,
+          "rejected": 0,
+          "skipped": 0,
+          "overflow": 0
+        },
+        "sample_size": 40,
+        "p50_ms": 23.977542,
+        "p95_ms": 38.57375,
+        "p99_ms": 39.886166,
+        "sparse_tail": true,
+        "timeout_fraction": 0.0,
+        "mode": "guarded",
+        "sessions": 10,
+        "seed": 23,
+        "scenario": "delayed",
+        "wrong_writes": 0,
+        "duplicate_effects": 0,
+        "callback_attempts": 20,
+        "receiver_errors": [],
+        "fault_opportunities": 20,
+        "missed_callbacks": 0,
+        "expected_requests": 60,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 7.219475108359213,
+        "display_mismatches": 0,
+        "recoveries": [],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 100
+      },
+      {
+        "counts": {
+          "completed": 40,
+          "superseded": 20,
+          "timed_out": 0,
+          "rejected": 0,
+          "skipped": 0,
+          "overflow": 0
+        },
+        "sample_size": 40,
+        "p50_ms": 26.292083,
+        "p95_ms": 39.827875,
+        "p99_ms": 55.015625,
+        "sparse_tail": true,
+        "timeout_fraction": 0.0,
+        "mode": "naive",
+        "sessions": 10,
+        "seed": 23,
+        "scenario": "delayed",
+        "wrong_writes": 20,
+        "duplicate_effects": 0,
+        "callback_attempts": 20,
+        "receiver_errors": [],
+        "fault_opportunities": 20,
+        "missed_callbacks": 0,
+        "expected_requests": 60,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 5.558142117734199,
+        "display_mismatches": 0,
+        "recoveries": [],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 100
+      },
+      {
+        "counts": {
+          "completed": 33,
+          "superseded": 20,
+          "timed_out": 7,
+          "rejected": 0,
+          "skipped": 0,
+          "overflow": 0
+        },
+        "sample_size": 33,
+        "p50_ms": 26.162166,
+        "p95_ms": 68.655333,
+        "p99_ms": 83.365042,
+        "sparse_tail": true,
+        "timeout_fraction": 0.175,
+        "mode": "guarded",
+        "sessions": 10,
+        "seed": 23,
+        "scenario": "disconnect",
+        "wrong_writes": 0,
+        "duplicate_effects": 0,
+        "callback_attempts": 20,
+        "receiver_errors": [],
+        "fault_opportunities": 20,
+        "missed_callbacks": 0,
+        "expected_requests": 60,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 12.920555652051524,
+        "display_mismatches": 0,
+        "recoveries": [
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-2",
+            "ready": true,
+            "latency_ns": 15244166
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-4",
+            "ready": true,
+            "latency_ns": 31304625
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-6",
+            "ready": true,
+            "latency_ns": 16501875
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-9",
+            "ready": true,
+            "latency_ns": 13472500
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-0",
+            "ready": true,
+            "latency_ns": 26092708
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-3",
+            "ready": true,
+            "latency_ns": 12088875
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-7",
+            "ready": true,
+            "latency_ns": 30382750
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-8",
+            "ready": true,
+            "latency_ns": 9084334
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-1",
+            "ready": true,
+            "latency_ns": 12299750
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-5",
+            "ready": true,
+            "latency_ns": 10941791
+          }
+        ],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 100
+      },
+      {
+        "counts": {
+          "completed": 33,
+          "superseded": 20,
+          "timed_out": 7,
+          "rejected": 0,
+          "skipped": 0,
+          "overflow": 0
+        },
+        "sample_size": 33,
+        "p50_ms": 24.528542,
+        "p95_ms": 44.341958,
+        "p99_ms": 48.029666,
+        "sparse_tail": true,
+        "timeout_fraction": 0.175,
+        "mode": "naive",
+        "sessions": 10,
+        "seed": 23,
+        "scenario": "disconnect",
+        "wrong_writes": 20,
+        "duplicate_effects": 0,
+        "callback_attempts": 20,
+        "receiver_errors": [],
+        "fault_opportunities": 20,
+        "missed_callbacks": 0,
+        "expected_requests": 60,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 4.682088592276812,
+        "display_mismatches": 0,
+        "recoveries": [
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-6",
+            "ready": true,
+            "latency_ns": 14978834
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-1",
+            "ready": true,
+            "latency_ns": 11922083
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-8",
+            "ready": true,
+            "latency_ns": 22973458
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-0",
+            "ready": true,
+            "latency_ns": 10585167
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-7",
+            "ready": true,
+            "latency_ns": 8572583
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-4",
+            "ready": true,
+            "latency_ns": 25754083
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-5",
+            "ready": true,
+            "latency_ns": 9876750
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-3",
+            "ready": true,
+            "latency_ns": 26352292
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-9",
+            "ready": true,
+            "latency_ns": 10659792
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-2",
+            "ready": true,
+            "latency_ns": 3608458
+          }
+        ],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 100
+      },
+      {
+        "counts": {
+          "completed": 152,
+          "superseded": 118,
+          "timed_out": 0,
+          "rejected": 16,
+          "skipped": 14,
+          "overflow": 0
+        },
+        "sample_size": 152,
+        "p50_ms": 351.788167,
+        "p95_ms": 610.451834,
+        "p99_ms": 748.068584,
+        "sparse_tail": false,
+        "timeout_fraction": 0.0,
+        "mode": "naive",
+        "sessions": 50,
+        "seed": 17,
+        "scenario": "clean",
+        "wrong_writes": 0,
+        "duplicate_effects": 0,
+        "callback_attempts": 72,
+        "receiver_errors": [],
+        "fault_opportunities": 0,
+        "missed_callbacks": 0,
+        "expected_requests": 300,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 12.691233730433682,
+        "display_mismatches": 0,
+        "recoveries": [],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 200
+      },
+      {
+        "counts": {
+          "completed": 242,
+          "superseded": 50,
+          "timed_out": 0,
+          "rejected": 3,
+          "skipped": 5,
+          "overflow": 0
+        },
+        "sample_size": 242,
+        "p50_ms": 211.182083,
+        "p95_ms": 377.716292,
+        "p99_ms": 413.673334,
+        "sparse_tail": false,
+        "timeout_fraction": 0.0,
+        "mode": "guarded",
+        "sessions": 50,
+        "seed": 17,
+        "scenario": "clean",
+        "wrong_writes": 0,
+        "duplicate_effects": 0,
+        "callback_attempts": 92,
+        "receiver_errors": [],
+        "fault_opportunities": 0,
+        "missed_callbacks": 0,
+        "expected_requests": 300,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 27.65355899173577,
+        "display_mismatches": 0,
+        "recoveries": [],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 200
+      },
+      {
+        "counts": {
+          "completed": 178,
+          "superseded": 120,
+          "timed_out": 0,
+          "rejected": 0,
+          "skipped": 2,
+          "overflow": 0
+        },
+        "sample_size": 178,
+        "p50_ms": 174.958,
+        "p95_ms": 349.21375,
+        "p99_ms": 394.204583,
+        "sparse_tail": false,
+        "timeout_fraction": 0.0,
+        "mode": "naive",
+        "sessions": 50,
+        "seed": 17,
+        "scenario": "delayed",
+        "wrong_writes": 98,
+        "duplicate_effects": 0,
+        "callback_attempts": 98,
+        "receiver_errors": [],
+        "fault_opportunities": 100,
+        "missed_callbacks": 2,
+        "expected_requests": 300,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 28.265024737479383,
+        "display_mismatches": 0,
+        "recoveries": [],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 200
+      },
+      {
+        "counts": {
+          "completed": 133,
+          "superseded": 134,
+          "timed_out": 3,
+          "rejected": 12,
+          "skipped": 18,
+          "overflow": 0
+        },
+        "sample_size": 133,
+        "p50_ms": 342.416292,
+        "p95_ms": 592.495709,
+        "p99_ms": 689.801709,
+        "sparse_tail": false,
+        "timeout_fraction": 0.022058823529411766,
+        "mode": "guarded",
+        "sessions": 50,
+        "seed": 17,
+        "scenario": "delayed",
+        "wrong_writes": 0,
+        "duplicate_effects": 0,
+        "callback_attempts": 72,
+        "receiver_errors": [],
+        "fault_opportunities": 100,
+        "missed_callbacks": 28,
+        "expected_requests": 300,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 29.10230290209592,
+        "display_mismatches": 0,
+        "recoveries": [],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 200
+      },
+      {
+        "counts": {
+          "completed": 139,
+          "superseded": 74,
+          "timed_out": 68,
+          "rejected": 3,
+          "skipped": 16,
+          "overflow": 0
+        },
+        "sample_size": 139,
+        "p50_ms": 274.697625,
+        "p95_ms": 549.198916,
+        "p99_ms": 654.002667,
+        "sparse_tail": false,
+        "timeout_fraction": 0.3285024154589372,
+        "mode": "naive",
+        "sessions": 50,
+        "seed": 17,
+        "scenario": "disconnect",
+        "wrong_writes": 48,
+        "duplicate_effects": 0,
+        "callback_attempts": 60,
+        "receiver_errors": [],
+        "fault_opportunities": 100,
+        "missed_callbacks": 40,
+        "expected_requests": 300,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 28.405274221153576,
+        "display_mismatches": 0,
+        "recoveries": [
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-40",
+            "ready": true,
+            "latency_ns": 48339625
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-7",
+            "ready": true,
+            "latency_ns": 40354250
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-18",
+            "ready": true,
+            "latency_ns": 42162417
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-32",
+            "ready": true,
+            "latency_ns": 85277333
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-34",
+            "ready": true,
+            "latency_ns": 88066833
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-15",
+            "ready": true,
+            "latency_ns": 122528417
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-26",
+            "ready": true,
+            "latency_ns": 67851167
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-17",
+            "ready": true,
+            "latency_ns": 156572334
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-8",
+            "ready": true,
+            "latency_ns": 135516709
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-44",
+            "ready": true,
+            "latency_ns": 68671417
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-1",
+            "ready": true,
+            "latency_ns": 86993917
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-28",
+            "ready": true,
+            "latency_ns": 126855958
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-14",
+            "ready": true,
+            "latency_ns": 127858125
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-48",
+            "ready": true,
+            "latency_ns": 95415208
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-35",
+            "ready": true,
+            "latency_ns": 48782708
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-49",
+            "ready": true,
+            "latency_ns": 121190917
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-5",
+            "ready": true,
+            "latency_ns": 146059166
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-47",
+            "ready": true,
+            "latency_ns": 110454792
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-43",
+            "ready": true,
+            "latency_ns": 56208958
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-41",
+            "ready": true,
+            "latency_ns": 128908709
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-21",
+            "ready": true,
+            "latency_ns": 179188584
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-30",
+            "ready": true,
+            "latency_ns": 178874500
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-6",
+            "ready": true,
+            "latency_ns": 36637709
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-33",
+            "ready": true,
+            "latency_ns": 126762500
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-42",
+            "ready": true,
+            "latency_ns": 310907959
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-4",
+            "ready": true,
+            "latency_ns": 77963417
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-23",
+            "ready": true,
+            "latency_ns": 232577041
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-22",
+            "ready": true,
+            "latency_ns": 298769750
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-19",
+            "ready": true,
+            "latency_ns": 303355458
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-29",
+            "ready": true,
+            "latency_ns": 65416042
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-12",
+            "ready": true,
+            "latency_ns": 154636333
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-45",
+            "ready": true,
+            "latency_ns": 51428334
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-11",
+            "ready": true,
+            "latency_ns": 441901125
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-3",
+            "ready": true,
+            "latency_ns": 428913084
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-36",
+            "ready": true,
+            "latency_ns": 167008666
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-0",
+            "ready": true,
+            "latency_ns": 305384458
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-24",
+            "ready": true,
+            "latency_ns": 156022417
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-25",
+            "ready": true,
+            "latency_ns": 454123917
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-46",
+            "ready": true,
+            "latency_ns": 338369875
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-27",
+            "ready": true,
+            "latency_ns": 593474042
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-13",
+            "ready": true,
+            "latency_ns": 569932291
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-16",
+            "ready": true,
+            "latency_ns": 305975625
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-37",
+            "ready": true,
+            "latency_ns": 621755708
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-38",
+            "ready": true,
+            "latency_ns": 502971041
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-9",
+            "ready": true,
+            "latency_ns": 529266917
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-2",
+            "ready": true,
+            "latency_ns": 324075333
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-31",
+            "ready": true,
+            "latency_ns": 488053542
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-20",
+            "ready": true,
+            "latency_ns": 604359167
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-10",
+            "ready": true,
+            "latency_ns": 148400292
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-17-39",
+            "ready": true,
+            "latency_ns": 507248541
+          }
+        ],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 200
+      },
+      {
+        "counts": {
+          "completed": 129,
+          "superseded": 73,
+          "timed_out": 73,
+          "rejected": 3,
+          "skipped": 22,
+          "overflow": 0
+        },
+        "sample_size": 129,
+        "p50_ms": 243.147334,
+        "p95_ms": 479.429708,
+        "p99_ms": 528.018208,
+        "sparse_tail": false,
+        "timeout_fraction": 0.3613861386138614,
+        "mode": "guarded",
+        "sessions": 50,
+        "seed": 17,
+        "scenario": "disconnect",
+        "wrong_writes": 0,
+        "duplicate_effects": 0,
+        "callback_attempts": 54,
+        "receiver_errors": [],
+        "fault_opportunities": 100,
+        "missed_callbacks": 46,
+        "expected_requests": 300,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 16.894611209265054,
+        "display_mismatches": 0,
+        "recoveries": [
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-38",
+            "ready": true,
+            "latency_ns": 17805250
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-49",
+            "ready": true,
+            "latency_ns": 44624542
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-10",
+            "ready": true,
+            "latency_ns": 28509959
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-30",
+            "ready": true,
+            "latency_ns": 107334500
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-12",
+            "ready": true,
+            "latency_ns": 48722292
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-14",
+            "ready": true,
+            "latency_ns": 54264583
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-8",
+            "ready": true,
+            "latency_ns": 40036042
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-2",
+            "ready": true,
+            "latency_ns": 59222541
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-43",
+            "ready": true,
+            "latency_ns": 47271792
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-39",
+            "ready": true,
+            "latency_ns": 31769709
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-15",
+            "ready": true,
+            "latency_ns": 93352292
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-22",
+            "ready": true,
+            "latency_ns": 107456041
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-41",
+            "ready": true,
+            "latency_ns": 41708583
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-31",
+            "ready": true,
+            "latency_ns": 99523666
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-35",
+            "ready": true,
+            "latency_ns": 130517917
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-32",
+            "ready": true,
+            "latency_ns": 90919792
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-1",
+            "ready": true,
+            "latency_ns": 220644666
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-19",
+            "ready": true,
+            "latency_ns": 266611667
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-27",
+            "ready": true,
+            "latency_ns": 264725125
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-33",
+            "ready": true,
+            "latency_ns": 148855084
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-48",
+            "ready": true,
+            "latency_ns": 362635583
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-5",
+            "ready": true,
+            "latency_ns": 46228334
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-11",
+            "ready": true,
+            "latency_ns": 131589000
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-37",
+            "ready": true,
+            "latency_ns": 169437750
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-20",
+            "ready": true,
+            "latency_ns": 187983250
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-28",
+            "ready": true,
+            "latency_ns": 442922750
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-36",
+            "ready": true,
+            "latency_ns": 397790875
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-17",
+            "ready": true,
+            "latency_ns": 361364250
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-3",
+            "ready": true,
+            "latency_ns": 64817584
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-45",
+            "ready": true,
+            "latency_ns": 217300208
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-7",
+            "ready": true,
+            "latency_ns": 504598167
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-4",
+            "ready": true,
+            "latency_ns": 126257625
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-18",
+            "ready": true,
+            "latency_ns": 73659291
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-44",
+            "ready": true,
+            "latency_ns": 495493625
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-46",
+            "ready": true,
+            "latency_ns": 380817709
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-47",
+            "ready": true,
+            "latency_ns": 646125125
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-13",
+            "ready": true,
+            "latency_ns": 270604000
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-9",
+            "ready": true,
+            "latency_ns": 312540417
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-40",
+            "ready": true,
+            "latency_ns": 613740708
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-42",
+            "ready": true,
+            "latency_ns": 598912208
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-29",
+            "ready": true,
+            "latency_ns": 595367000
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-25",
+            "ready": true,
+            "latency_ns": 586477125
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-26",
+            "ready": true,
+            "latency_ns": 164884458
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-6",
+            "ready": true,
+            "latency_ns": 216215917
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-34",
+            "ready": true,
+            "latency_ns": 76991875
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-16",
+            "ready": true,
+            "latency_ns": 466634583
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-23",
+            "ready": true,
+            "latency_ns": 463069666
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-0",
+            "ready": true,
+            "latency_ns": 638892500
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-24",
+            "ready": true,
+            "latency_ns": 514052333
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-17-21",
+            "ready": true,
+            "latency_ns": 161002292
+          }
+        ],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 200
+      },
+      {
+        "counts": {
+          "completed": 211,
+          "superseded": 73,
+          "timed_out": 0,
+          "rejected": 11,
+          "skipped": 5,
+          "overflow": 0
+        },
+        "sample_size": 211,
+        "p50_ms": 294.822791,
+        "p95_ms": 396.64125,
+        "p99_ms": 479.72825,
+        "sparse_tail": false,
+        "timeout_fraction": 0.0,
+        "mode": "guarded",
+        "sessions": 50,
+        "seed": 23,
+        "scenario": "clean",
+        "wrong_writes": 0,
+        "duplicate_effects": 0,
+        "callback_attempts": 84,
+        "receiver_errors": [],
+        "fault_opportunities": 0,
+        "missed_callbacks": 0,
+        "expected_requests": 300,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 33.4484200892349,
+        "display_mismatches": 0,
+        "recoveries": [],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 200
+      },
+      {
+        "counts": {
+          "completed": 206,
+          "superseded": 76,
+          "timed_out": 0,
+          "rejected": 7,
+          "skipped": 11,
+          "overflow": 0
+        },
+        "sample_size": 206,
+        "p50_ms": 275.9955,
+        "p95_ms": 391.340125,
+        "p99_ms": 464.953709,
+        "sparse_tail": false,
+        "timeout_fraction": 0.0,
+        "mode": "naive",
+        "sessions": 50,
+        "seed": 23,
+        "scenario": "clean",
+        "wrong_writes": 0,
+        "duplicate_effects": 0,
+        "callback_attempts": 83,
+        "receiver_errors": [],
+        "fault_opportunities": 0,
+        "missed_callbacks": 0,
+        "expected_requests": 300,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 8.709044381689763,
+        "display_mismatches": 0,
+        "recoveries": [],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 200
+      },
+      {
+        "counts": {
+          "completed": 162,
+          "superseded": 125,
+          "timed_out": 0,
+          "rejected": 2,
+          "skipped": 11,
+          "overflow": 0
+        },
+        "sample_size": 162,
+        "p50_ms": 222.939083,
+        "p95_ms": 416.693083,
+        "p99_ms": 518.207166,
+        "sparse_tail": false,
+        "timeout_fraction": 0.0,
+        "mode": "guarded",
+        "sessions": 50,
+        "seed": 23,
+        "scenario": "delayed",
+        "wrong_writes": 0,
+        "duplicate_effects": 0,
+        "callback_attempts": 88,
+        "receiver_errors": [],
+        "fault_opportunities": 100,
+        "missed_callbacks": 12,
+        "expected_requests": 300,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 36.214794378324896,
+        "display_mismatches": 0,
+        "recoveries": [],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 200
+      },
+      {
+        "counts": {
+          "completed": 170,
+          "superseded": 123,
+          "timed_out": 0,
+          "rejected": 0,
+          "skipped": 7,
+          "overflow": 0
+        },
+        "sample_size": 170,
+        "p50_ms": 214.945333,
+        "p95_ms": 405.014125,
+        "p99_ms": 477.943625,
+        "sparse_tail": false,
+        "timeout_fraction": 0.0,
+        "mode": "naive",
+        "sessions": 50,
+        "seed": 23,
+        "scenario": "delayed",
+        "wrong_writes": 86,
+        "duplicate_effects": 0,
+        "callback_attempts": 93,
+        "receiver_errors": [],
+        "fault_opportunities": 100,
+        "missed_callbacks": 7,
+        "expected_requests": 300,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 7.016894524707274,
+        "display_mismatches": 0,
+        "recoveries": [],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 200
+      },
+      {
+        "counts": {
+          "completed": 128,
+          "superseded": 86,
+          "timed_out": 64,
+          "rejected": 4,
+          "skipped": 18,
+          "overflow": 0
+        },
+        "sample_size": 128,
+        "p50_ms": 243.033625,
+        "p95_ms": 443.125667,
+        "p99_ms": 471.140375,
+        "sparse_tail": false,
+        "timeout_fraction": 0.3333333333333333,
+        "mode": "guarded",
+        "sessions": 50,
+        "seed": 23,
+        "scenario": "disconnect",
+        "wrong_writes": 0,
+        "duplicate_effects": 0,
+        "callback_attempts": 65,
+        "receiver_errors": [],
+        "fault_opportunities": 100,
+        "missed_callbacks": 35,
+        "expected_requests": 300,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 16.516969225911282,
+        "display_mismatches": 0,
+        "recoveries": [
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-42",
+            "ready": true,
+            "latency_ns": 24922417
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-19",
+            "ready": true,
+            "latency_ns": 46595583
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-22",
+            "ready": true,
+            "latency_ns": 76763917
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-44",
+            "ready": true,
+            "latency_ns": 72405208
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-18",
+            "ready": true,
+            "latency_ns": 27312041
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-33",
+            "ready": true,
+            "latency_ns": 33455417
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-8",
+            "ready": true,
+            "latency_ns": 15974083
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-39",
+            "ready": true,
+            "latency_ns": 161096417
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-34",
+            "ready": true,
+            "latency_ns": 48915208
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-28",
+            "ready": true,
+            "latency_ns": 41658875
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-49",
+            "ready": true,
+            "latency_ns": 91813667
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-7",
+            "ready": true,
+            "latency_ns": 226400500
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-11",
+            "ready": true,
+            "latency_ns": 111808041
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-10",
+            "ready": true,
+            "latency_ns": 75721125
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-17",
+            "ready": true,
+            "latency_ns": 35551167
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-25",
+            "ready": true,
+            "latency_ns": 40403709
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-31",
+            "ready": true,
+            "latency_ns": 55615167
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-37",
+            "ready": true,
+            "latency_ns": 183911625
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-9",
+            "ready": true,
+            "latency_ns": 188361833
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-3",
+            "ready": true,
+            "latency_ns": 35242417
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-45",
+            "ready": true,
+            "latency_ns": 109020959
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-26",
+            "ready": true,
+            "latency_ns": 17820667
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-30",
+            "ready": true,
+            "latency_ns": 239066625
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-32",
+            "ready": true,
+            "latency_ns": 51118250
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-21",
+            "ready": true,
+            "latency_ns": 166896459
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-13",
+            "ready": true,
+            "latency_ns": 228427208
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-27",
+            "ready": true,
+            "latency_ns": 55337084
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-6",
+            "ready": true,
+            "latency_ns": 40098959
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-24",
+            "ready": true,
+            "latency_ns": 306843958
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-12",
+            "ready": true,
+            "latency_ns": 344632041
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-35",
+            "ready": true,
+            "latency_ns": 160044792
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-41",
+            "ready": true,
+            "latency_ns": 146697167
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-29",
+            "ready": true,
+            "latency_ns": 419794959
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-1",
+            "ready": true,
+            "latency_ns": 447635500
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-15",
+            "ready": true,
+            "latency_ns": 103370458
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-43",
+            "ready": true,
+            "latency_ns": 357118166
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-4",
+            "ready": true,
+            "latency_ns": 502523833
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-14",
+            "ready": true,
+            "latency_ns": 510133625
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-5",
+            "ready": true,
+            "latency_ns": 496920958
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-36",
+            "ready": true,
+            "latency_ns": 554079167
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-2",
+            "ready": true,
+            "latency_ns": 478174875
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-47",
+            "ready": true,
+            "latency_ns": 335116625
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-48",
+            "ready": true,
+            "latency_ns": 361455750
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-40",
+            "ready": true,
+            "latency_ns": 135946500
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-38",
+            "ready": true,
+            "latency_ns": 354207792
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-20",
+            "ready": true,
+            "latency_ns": 683689084
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-0",
+            "ready": true,
+            "latency_ns": 280815375
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-46",
+            "ready": true,
+            "latency_ns": 550234375
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-16",
+            "ready": true,
+            "latency_ns": 134435792
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-guarded-disconnect-23-23",
+            "ready": true,
+            "latency_ns": 374565917
+          }
+        ],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 200
+      },
+      {
+        "counts": {
+          "completed": 126,
+          "superseded": 77,
+          "timed_out": 67,
+          "rejected": 8,
+          "skipped": 22,
+          "overflow": 0
+        },
+        "sample_size": 126,
+        "p50_ms": 264.140875,
+        "p95_ms": 501.399083,
+        "p99_ms": 544.165125,
+        "sparse_tail": false,
+        "timeout_fraction": 0.3471502590673575,
+        "mode": "naive",
+        "sessions": 50,
+        "seed": 23,
+        "scenario": "disconnect",
+        "wrong_writes": 45,
+        "duplicate_effects": 0,
+        "callback_attempts": 56,
+        "receiver_errors": [],
+        "fault_opportunities": 100,
+        "missed_callbacks": 44,
+        "expected_requests": 300,
+        "terminal_records_complete": true,
+        "fault_observed": true,
+        "measurement_valid": true,
+        "recovery_ok": true,
+        "max_dispatch_lag_ms": 19.661159708808217,
+        "display_mismatches": 0,
+        "recoveries": [
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-33",
+            "ready": true,
+            "latency_ns": 64044000
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-49",
+            "ready": true,
+            "latency_ns": 41883000
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-9",
+            "ready": true,
+            "latency_ns": 68847333
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-6",
+            "ready": true,
+            "latency_ns": 29115334
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-2",
+            "ready": true,
+            "latency_ns": 67880041
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-38",
+            "ready": true,
+            "latency_ns": 52720042
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-10",
+            "ready": true,
+            "latency_ns": 117698625
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-20",
+            "ready": true,
+            "latency_ns": 49435375
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-36",
+            "ready": true,
+            "latency_ns": 17214000
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-35",
+            "ready": true,
+            "latency_ns": 116949375
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-32",
+            "ready": true,
+            "latency_ns": 127020292
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-16",
+            "ready": true,
+            "latency_ns": 114701959
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-41",
+            "ready": true,
+            "latency_ns": 153295333
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-37",
+            "ready": true,
+            "latency_ns": 68722542
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-22",
+            "ready": true,
+            "latency_ns": 41514584
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-18",
+            "ready": true,
+            "latency_ns": 164904250
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-25",
+            "ready": true,
+            "latency_ns": 133478375
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-23",
+            "ready": true,
+            "latency_ns": 57860625
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-0",
+            "ready": true,
+            "latency_ns": 238791083
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-26",
+            "ready": true,
+            "latency_ns": 126276458
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-46",
+            "ready": true,
+            "latency_ns": 58965875
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-15",
+            "ready": true,
+            "latency_ns": 115068834
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-3",
+            "ready": true,
+            "latency_ns": 91011042
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-44",
+            "ready": true,
+            "latency_ns": 224040125
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-5",
+            "ready": true,
+            "latency_ns": 292880708
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-40",
+            "ready": true,
+            "latency_ns": 23720416
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-4",
+            "ready": true,
+            "latency_ns": 61516292
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-8",
+            "ready": true,
+            "latency_ns": 201822792
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-7",
+            "ready": true,
+            "latency_ns": 131578167
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-17",
+            "ready": true,
+            "latency_ns": 86679333
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-42",
+            "ready": true,
+            "latency_ns": 266106750
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-29",
+            "ready": true,
+            "latency_ns": 85814542
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-12",
+            "ready": true,
+            "latency_ns": 189542417
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-27",
+            "ready": true,
+            "latency_ns": 72908500
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-31",
+            "ready": true,
+            "latency_ns": 128174584
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-34",
+            "ready": true,
+            "latency_ns": 219716791
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-14",
+            "ready": true,
+            "latency_ns": 205185750
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-30",
+            "ready": true,
+            "latency_ns": 32230792
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-47",
+            "ready": true,
+            "latency_ns": 351626500
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-39",
+            "ready": true,
+            "latency_ns": 145723708
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-45",
+            "ready": true,
+            "latency_ns": 201955791
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-48",
+            "ready": true,
+            "latency_ns": 651426250
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-19",
+            "ready": true,
+            "latency_ns": 656045084
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-11",
+            "ready": true,
+            "latency_ns": 32618792
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-28",
+            "ready": true,
+            "latency_ns": 589391000
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-43",
+            "ready": true,
+            "latency_ns": 608246584
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-1",
+            "ready": true,
+            "latency_ns": 653491250
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-21",
+            "ready": true,
+            "latency_ns": 227011084
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-13",
+            "ready": true,
+            "latency_ns": 71393459
+          },
+          {
+            "phase": "recovery",
+            "topic": "load-naive-disconnect-23-24",
+            "ready": true,
+            "latency_ns": 58991584
+          }
+        ],
+        "duration_s": 1.6,
+        "spacing_s": 0.2,
+        "outstanding_limit": 200
+      }
+    ]
+  },
+  "dense": {
+    "valid": false,
+    "trials": 54,
+    "invalid_trials": 10,
+    "duration_s": 0.8,
+    "spacing_s": 0.1
+  },
+  "paired": [
+    {
+      "sessions": 1,
+      "scenario": "clean",
+      "common_actions_per_seed": [
+        6,
+        6
+      ],
+      "paired_p95_deltas_ms": [
+        -0.39724999999999966,
+        -0.7906659999999999
+      ]
+    },
+    {
+      "sessions": 1,
+      "scenario": "delayed",
+      "common_actions_per_seed": [
+        4,
+        4
+      ],
+      "paired_p95_deltas_ms": [
+        0.7481239999999989,
+        -3.9979999999999993
+      ]
+    },
+    {
+      "sessions": 1,
+      "scenario": "disconnect",
+      "common_actions_per_seed": [
+        4,
+        4
+      ],
+      "paired_p95_deltas_ms": [
+        -0.4101670000000013,
+        -1.1934580000000015
+      ]
+    },
+    {
+      "sessions": 10,
+      "scenario": "clean",
+      "common_actions_per_seed": [
+        60,
+        60
+      ],
+      "paired_p95_deltas_ms": [
+        -1.4195840000000004,
+        4.473126000000001
+      ]
+    },
+    {
+      "sessions": 10,
+      "scenario": "delayed",
+      "common_actions_per_seed": [
+        40,
+        40
+      ],
+      "paired_p95_deltas_ms": [
+        -25.771334,
+        -1.254125000000002
+      ]
+    },
+    {
+      "sessions": 10,
+      "scenario": "disconnect",
+      "common_actions_per_seed": [
+        32,
+        32
+      ],
+      "paired_p95_deltas_ms": [
+        12.501499000000003,
+        24.313375
+      ]
+    },
+    {
+      "sessions": 50,
+      "scenario": "clean",
+      "common_actions_per_seed": [
+        142,
+        164
+      ],
+      "paired_p95_deltas_ms": [
+        -227.08579100000003,
+        3.007041000000015
+      ]
+    },
+    {
+      "sessions": 50,
+      "scenario": "delayed",
+      "common_actions_per_seed": [
+        124,
+        141
+      ],
+      "paired_p95_deltas_ms": [
+        238.58987499999995,
+        -9.898082999999986
+      ]
+    },
+    {
+      "sessions": 50,
+      "scenario": "disconnect",
+      "common_actions_per_seed": [
+        108,
+        101
+      ],
+      "paired_p95_deltas_ms": [
+        -59.67187499999994,
+        -31.859125000000006
+      ]
+    }
+  ]
+}

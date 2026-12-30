@@ -1,0 +1,53 @@
+{
+  "id": "evt-3",
+  "timestamp": "2026-01-01T00:00:03Z",
+  "event": {
+    "hub.topic": "t1",
+    "hub.event": "DiagnosticReport-update",
+    "context": [
+      {
+        "key": "report",
+        "reference": {
+          "reference": "DiagnosticReport/A"
+        }
+      },
+      {
+        "key": "updates",
+        "resource": {
+          "resourceType": "Bundle",
+          "id": "tx-2",
+          "type": "transaction",
+          "entry": [
+            {
+              "request": {
+                "method": "PUT",
+                "url": "Observation/M1"
+              },
+              "resource": {
+                "resourceType": "Observation",
+                "id": "M1",
+                "status": "preliminary",
+                "code": {
+                  "text": "Synthetic length"
+                },
+                "subject": {
+                  "reference": "Patient/P1"
+                },
+                "partOf": [
+                  {
+                    "reference": "ImagingStudy/S2"
+                  }
+                ],
+                "valueQuantity": {
+                  "value": 7,
+                  "unit": "mm"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "context.versionId": "v-lime"
+  }
+}

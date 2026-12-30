@@ -1,0 +1,30 @@
+name: Replay and application tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        python: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python report_replay.py --test
+      - run: python check_fixtures.py
+      - name: Install package and test dependencies
+        run: python -m pip install -e ".[test]"
+      - name: Check dependency consistency
+        run: python -m pip check
+      - name: Run application tests, including loopback transport
+        run: python -m pytest -q
+      - name: Run browser trace and strict static DOM contracts
+        run: node --test tests/ui-model.test.mjs tests/ui-static-startup.test.mjs
+      - name: Build standalone Pages artifact without backend startup
+        run: python tools/build_site.py --output dist

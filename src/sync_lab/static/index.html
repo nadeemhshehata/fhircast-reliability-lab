@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive engineering lab showing why a delayed callback can put a correct measurement on the wrong report — and how an ownership guard prevents it.">
+  <meta name="theme-color" content="#f4f1e8">
+  <title>Context — report-switch reliability lab</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script id="lab-config" type="application/json">__LAB_CONFIG__</script>
+  <script type="module" src="./assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#experiment">Skip to the interactive lab</a>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" id="home-link" href="../" aria-label="All radiology engineering labs"><span class="brand-mark" aria-hidden="true">r<span>·</span></span><span>RADIOLOGY<br><strong>ENGINEERING LABS</strong></span></a>
+      <nav aria-label="Page navigation"><a href="#experiment">Interactive lab</a><a href="#principles">The idea</a><a href="#evidence">Measured evidence</a></nav>
+      <span class="project-tag">PROJECT <b>A</b></span>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Context synchronization / FHIRcast</p>
+          <h1 id="hero-title">The report changed.<br><em>The callback didn’t.</em></h1>
+          <p class="hero-description">A measurement is saved correctly. Then the user switches reports before the screen update finishes. Follow the same work through two applications — and catch the wrong frame.</p>
+          <div class="hero-actions"><a class="button button-primary" href="#experiment" id="start-story">Start the guided replay <span aria-hidden="true">↗</span></a><a class="text-link" href="#evidence">Inspect the measured evidence <span aria-hidden="true">↓</span></a></div>
+          <p class="hero-footnote">Entirely synthetic inputs. A real software race, made visible.</p>
+        </div>
+        <div class="hero-identity" aria-label="The same patient has two distinct report and study identities">
+          <div class="identity-caption">ONE PATIENT ≠ ONE CONTEXT</div>
+          <div class="patient-chip"><span class="patient-icon" aria-hidden="true">P</span><span>Synthetic patient <b>P1</b></span></div>
+          <div class="identity-branches" aria-hidden="true"></div>
+          <div class="identity-report report-a"><span class="report-glyph" aria-hidden="true">A</span><div><strong>Report A</strong><span>Study S1</span></div><i>Context 01</i></div>
+          <div class="identity-report report-b"><span class="report-glyph" aria-hidden="true">B</span><div><strong>Report B</strong><span>Study S2</span></div><i>Context 02</i></div>
+          <p>Same patient.<br><strong>Different display owners.</strong></p>
+        </div>
+      </section>
+
+      <section id="experiment" class="experiment" aria-labelledby="experiment-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">01 / THE INTERACTIVE LAB</p><h2 id="experiment-title">Follow the work.<br class="mobile-break"> Inspect every write.</h2></div>
+          <div class="segmented" role="group" aria-label="Learning mode"><button id="guided-mode" aria-pressed="true">Guided story</button><button id="explore-mode" aria-pressed="false">Explore freely</button></div>
+        </div>
+        <div class="scenario-tabs" role="group" aria-label="Choose a failure scenario" id="scenario-tabs"></div>
+        <div class="source-strip"><span class="source-indicator" aria-hidden="true"></span><span id="source-status" role="status">Loading the recorded experiment…</span><span class="source-note" id="scenario-provenance"></span></div>
+        <p id="error" class="error-banner" role="alert" hidden></p>
+        <section class="player" aria-label="Replay controls">
+          <div class="player-main"><div class="transport"><button id="previous" class="icon-button" aria-label="Previous step" title="Previous step (left arrow)">←</button><button id="play" class="play-button" aria-label="Play replay"><span id="play-icon" aria-hidden="true">▶</span><span id="play-label">Play</span></button><button id="next" class="icon-button" aria-label="Next step" title="Next step (right arrow)">→</button></div><div class="scrubber-wrap"><label for="scrubber" class="visually-hidden">Replay step</label><input type="range" id="scrubber" min="0" max="5" value="0" step="1"><div class="scrubber-caption"><span id="player-action">Open A</span><span id="player-position">01 / 06</span></div></div><label class="speed-control">Speed<select id="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button id="motion-toggle" class="quiet-button" aria-pressed="false">Reduce motion</button></div>
+          <div class="step-timeline" id="step-timeline" aria-label="Jump to a recorded action"></div>
+        </section>
+        <div class="lab-grid">
+          <aside class="story-card" aria-labelledby="lesson-title">
+            <div class="lesson-progress"><span id="lesson-number">STEP 01 / 06</span><span id="lesson-progress-dots" aria-hidden="true"></span></div>
+            <h3 id="lesson-title">Loading the replay</h3><p id="lesson-body">The trace records what each application actually did.</p>
+            <div id="lesson-question" class="lesson-question" hidden></div>
+            <div id="lesson-feedback" class="lesson-feedback" role="status" hidden></div>
+            <div id="lesson-takeaway" class="lesson-takeaway" hidden></div>
+            <div class="story-legend"><p>READ THE COLORS</p><span><i class="legend-dot report-a-dot"></i> Report A / study S1</span><span><i class="legend-dot report-b-dot"></i> Report B / study S2</span><span><i class="legend-dot pending-dot"></i> Queued display work</span><span><i class="legend-dot wrong-dot"></i> Incorrect or obsolete effect</span></div>
+            <button class="text-button" id="jump-to-fault">Jump to fault <span aria-hidden="true">↗</span></button>
+          </aside>
+          <div class="simulator">
+            <section class="architecture-card" aria-labelledby="architecture-title">
+              <div class="architecture-heading"><div><p class="panel-kicker">THE PATH THROUGH THE SYSTEM</p><h3 id="architecture-title">One request. Four responsibilities.</h3></div><span class="small-tag" id="active-action">a1 · open A</span></div>
+              <div id="architecture"></div>
+              <div class="component-tabs" id="component-tabs" role="group" aria-label="Explain a component"></div>
+              <div class="component-explanation"><strong id="component-title">Viewer / driver</strong><span id="component-body"></span></div>
+              <p class="diagram-note"><span aria-hidden="true">↳</span> Packets explain logical order. Animation duration is illustrative, not measured latency.</p>
+            </section>
+            <div class="screens" id="screens" aria-label="Unsafe and guarded application displays"></div>
+            <div class="work-grid">
+              <section class="ownership-card" aria-labelledby="ownership-title"><div class="card-title-row"><div><p class="panel-kicker">AUTHORITATIVE CONTENT</p><h3 id="ownership-title">Saved at the hub</h3></div><span class="small-tag">Separate from the screen</span></div><div id="ownership"></div></section>
+              <section class="queue-card" aria-labelledby="queue-title"><div class="card-title-row"><div><p class="panel-kicker">ASYNCHRONOUS WORK</p><h3 id="queue-title">The callback queue</h3></div><span class="small-tag" id="queue-count">0 pending</span></div><div id="callback-queue"></div></section>
+            </div>
+            <section class="guard-card" aria-labelledby="guard-title"><div class="card-title-row"><div><p class="panel-kicker">CHECK AGAIN AT THE MUTATION BOUNDARY</p><h3 id="guard-title">May this callback write now?</h3></div><span id="guard-verdict" class="guard-verdict">No callback queued</span></div><p id="guard-scope" class="guard-scope"></p><div id="guard-checks" class="guard-checks"></div><p class="guard-footnote">Every condition must pass. Checking happens immediately before writing, with no asynchronous gap between the check and the mutation.</p></section>
+          </div>
+        </div>
+        <div class="trace-tools"><span>Inspect the recording, not just the animation.</span><div><label class="file-button">Import trace<input id="trace-file" type="file" accept="application/json,.json" aria-label="Import a local replay JSON"></label><button id="export-trace" class="quiet-button">Export this trace <span aria-hidden="true">↓</span></button><button id="shortcuts-button" class="quiet-button" aria-haspopup="dialog">Keyboard shortcuts</button></div></div>
+        <details class="raw-inspector" id="raw-inspector"><summary>Open the exact state and callback evidence <span aria-hidden="true">+</span></summary><p>These fields come from the trace. The visual explanation does not decide correctness or change the recorded outcome.</p><pre id="raw-state" tabindex="0"></pre></details>
+      </section>
+
+      <section id="principles" class="principles" aria-labelledby="principles-title"><div class="section-heading"><div><p class="eyebrow">02 / THE IDEA TO TAKE AWAY</p><h2 id="principles-title">Correct data needs<br>the correct owner.</h2></div><p class="section-intro">Three things can be true at once: the save succeeded, the current report changed, and an old callback is still waiting to run.</p></div><div class="principle-grid">
+        <article><span class="principle-number">01</span><div class="principle-diagram"><span class="context-token report-a">A / S1</span><span class="not-equal">≠</span><span class="context-token report-b">B / S2</span></div><h3>Context is more than a patient.</h3><p>A complete identity includes topic, report, patient and study set. Two reports for P1 are still different owners.</p></article>
+        <article><span class="principle-number">02</span><div class="principle-diagram"><span class="mini-block">Saved<br><b>7 mm in A</b></span><span class="not-equal">→</span><span class="mini-block mini-pending">Display<br><b>still pending</b></span></div><h3>Saving and displaying are separate.</h3><p>Protecting the screen must not erase a valid saved measurement. A’s content can be restored on an explicit reopen.</p></article>
+        <article><span class="principle-number">03</span><div class="principle-diagram"><span class="revision-token">7<small>r1</small></span><span>→</span><span class="revision-token">9<small>r2</small></span><span>→</span><span class="revision-token latest">7<small>r3</small></span></div><h3>Freshness has its own identity.</h3><p>View lifetimes, connection sessions and measurement revisions answer different questions. A matching value cannot replace them.</p></article>
+      </div></section>
+
+      <section id="evidence" class="evidence-section" aria-labelledby="evidence-title"><div class="section-heading"><div><p class="eyebrow">03 / THE MEASURED EXPERIMENT</p><h2 id="evidence-title">Safety and timing.<br>Keep both in view.</h2></div><p class="section-intro">These are local loopback measurements. The animated lessons above explain order; the numbers below come from completed recorded runs.</p></div><div class="evidence-overview" id="evidence-overview"></div><div class="evidence-chart-card"><div class="evidence-chart-heading"><div><h3>What happened to every scheduled request?</h3><p id="study-description"></p></div><div class="segmented load-selector" role="group" aria-label="Concurrent session load"><button data-load="1" aria-pressed="true">1 session</button><button data-load="10" aria-pressed="false">10 sessions</button><button data-load="50" aria-pressed="false">50 sessions</button></div></div><div id="outcome-chart"></div><div class="outcome-legend" id="outcome-legend" role="group" aria-label="Explain an outcome"></div><div id="outcome-explanation" class="outcome-explanation" role="status"></div></div><div class="evidence-chart-card paired-card"><div class="evidence-chart-heading"><div><h3>What did the guard cost in this run?</h3><p>Matched successful action IDs. Guarded p95 minus unsafe p95, in milliseconds.</p></div><span class="small-tag">2 seeds · short windows</span></div><div id="paired-chart"></div><p class="measurement-note">Negative means faster in that pair; positive means slower. The spread changes sign. This short, single-process study does not establish a stable speedup or production capacity. Browser paint is excluded.</p></div><aside class="dense-note" id="dense-note"></aside><div class="evidence-links"><a href="./assets/data/confirmation-summary.json" target="_blank" rel="noopener">Full per-trial results ↗</a><a href="./assets/data/confirmation-manifest.json" target="_blank" rel="noopener">Environment & source hashes ↗</a><a href="./assets/data/measured-source.zip" download>Exact measured source ↓</a></div></section>
+    </main>
+    <footer class="footer"><div><span class="footer-wordmark">CONTEXT / A</span><p>Independent educational software. All cases and inputs are synthetic.<br>No vendor systems connected. Unsuitable for clinical use.</p></div><div class="footer-links"><a id="repository-link" href="https://github.com/nadeemhshehata/fhircast-reliability-lab">Read the code ↗</a><a href="../" id="footer-home">All engineering labs ↗</a><a id="api-link" href="./docs" hidden>Local API ↗</a></div></footer>
+  </div>
+  <dialog id="shortcuts-dialog" aria-labelledby="shortcuts-title"><div class="dialog-heading"><h2 id="shortcuts-title">Move through the experiment</h2><button id="close-shortcuts" class="icon-button" aria-label="Close keyboard shortcuts">×</button></div><dl><div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous / next step</dd></div><div><dt><kbd>Space</kbd></dt><dd>Play / pause, outside a control</dd></div><div><dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>First / last recorded step</dd></div><div><dt><kbd>G</kbd> <kbd>E</kbd></dt><dd>Guided story / explore mode</dd></div><div><dt><kbd>?</kbd></dt><dd>Open this guide</dd></div></dl><button id="dialog-motion-toggle" class="quiet-button" aria-pressed="false">Reduce traveling packet motion</button><p>Every button also works with Tab and Enter. Reduced motion keeps all information visible without traveling packets.</p></dialog>
+  <div id="announcement" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

@@ -1,0 +1,110 @@
+[
+  {
+    "sessions": 1,
+    "scenario": "clean",
+    "common_actions_per_seed": [
+      6,
+      6
+    ],
+    "paired_p95_deltas_ms": [
+      -0.39724999999999966,
+      -0.7906659999999999
+    ]
+  },
+  {
+    "sessions": 1,
+    "scenario": "delayed",
+    "common_actions_per_seed": [
+      4,
+      4
+    ],
+    "paired_p95_deltas_ms": [
+      0.7481239999999989,
+      -3.9979999999999993
+    ]
+  },
+  {
+    "sessions": 1,
+    "scenario": "disconnect",
+    "common_actions_per_seed": [
+      4,
+      4
+    ],
+    "paired_p95_deltas_ms": [
+      -0.4101670000000013,
+      -1.1934580000000015
+    ]
+  },
+  {
+    "sessions": 10,
+    "scenario": "clean",
+    "common_actions_per_seed": [
+      60,
+      60
+    ],
+    "paired_p95_deltas_ms": [
+      -1.4195840000000004,
+      4.473126000000001
+    ]
+  },
+  {
+    "sessions": 10,
+    "scenario": "delayed",
+    "common_actions_per_seed": [
+      40,
+      40
+    ],
+    "paired_p95_deltas_ms": [
+      -25.771334,
+      -1.254125000000002
+    ]
+  },
+  {
+    "sessions": 10,
+    "scenario": "disconnect",
+    "common_actions_per_seed": [
+      32,
+      32
+    ],
+    "paired_p95_deltas_ms": [
+      12.501499000000003,
+      24.313375
+    ]
+  },
+  {
+    "sessions": 50,
+    "scenario": "clean",
+    "common_actions_per_seed": [
+      142,
+      164
+    ],
+    "paired_p95_deltas_ms": [
+      -227.08579100000003,
+      3.007041000000015
+    ]
+  },
+  {
+    "sessions": 50,
+    "scenario": "delayed",
+    "common_actions_per_seed": [
+      124,
+      141
+    ],
+    "paired_p95_deltas_ms": [
+      238.58987499999995,
+      -9.898082999999986
+    ]
+  },
+  {
+    "sessions": 50,
+    "scenario": "disconnect",
+    "common_actions_per_seed": [
+      108,
+      101
+    ],
+    "paired_p95_deltas_ms": [
+      -59.67187499999994,
+      -31.859125000000006
+    ]
+  }
+]

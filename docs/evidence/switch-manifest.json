@@ -1,0 +1,27 @@
+{
+  "source_sha256": "f9643331c2277c8bad76d59c96625220e52db5c80ed81675a992d44f8874cf43",
+  "started_utc": "2026-12-30T11:53:37.464812+00:00",
+  "command": "python -m sync_lab replay --case switch --mode both --seed 17 --output runs/switch-reviewed",
+  "source_revision": null,
+  "dirty": null,
+  "python": "3.11.9",
+  "os": "Darwin",
+  "machine_class": "arm64",
+  "logical_cpus": 12,
+  "dependencies": {
+    "fastapi": "0.115.14",
+    "uvicorn": "0.34.3",
+    "httpx": "0.28.1",
+    "websockets": "15.0.1"
+  },
+  "settings": {
+    "command": "replay",
+    "case": "switch",
+    "mode": "both",
+    "seed": 17,
+    "transport": "loopback",
+    "output": "runs/switch-reviewed"
+  },
+  "timing": "driver HTTP dispatch through WS state application and HTTP observer return/verification; single-process components; browser paint excluded",
+  "source_archive_sha256": "a1541beb654bf119923b0b6e2d32389a7cd19c870c6dbcd0193dc15b178c8e9e"
+}
