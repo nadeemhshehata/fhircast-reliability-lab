@@ -24,6 +24,13 @@
 
 ## Educational interface upgrade
 
-The current suite has 37 pytest cases and 12 separately runnable Node UI contracts. New tracked teaching traces cover disconnect/session boundaries, reversed revisions and close/reopen lifetimes using the existing core classes. Their visual timing is illustrative; no new performance claim is made. The original measured source archive is now included as `docs/evidence/measured-source.zip`, with its digest checked against the original manifest. SVG animation, curriculum, static export and accessibility changes do not replace or rerun the headless observer's judgment.
+The initial teaching edition had 37 pytest cases and 12 separately runnable Node UI contracts. New tracked teaching traces cover disconnect/session boundaries, reversed revisions and close/reopen lifetimes using the existing core classes. Their visual timing is illustrative; no new performance claim is made. The original measured source archive is now included as `docs/evidence/measured-source.zip`, with its digest checked against the original manifest. SVG animation, curriculum, static export and accessibility changes do not replace or rerun the headless observer's judgment.
 
 The interface now compares selected work with the visible frame and labels its actual recorded completion separately, so inspecting a finished callback later cannot masquerade as its historical decision point. Invalid imports leave the last good trace intact; strict export startup/focus contracts protect the hosted path.
+
+
+## Subsequent correctness review
+
+The current **100 pytest / 18 Node** validation concerns correctness and presentation, not new latency measurements. A supplied diagnostic reproduced trust gaps in recovery/open snapshots and insufficient independent checkpoint/provenance checks. The fixes and adversarial controls are in [CORRECTNESS_REVIEW.md](CORRECTNESS_REVIEW.md). The timed baseline remains exactly recoverable from `evidence/measured-source.zip`; current code is deliberately not represented as the code timed by those older runs.
+
+The deterministic switch/stay export uses actual Hub and Subscriber transitions and independent authored expectations. The new Report D source race uses actual local selection requests/completions and a separate fixed-fixture oracle. M1 and M2 have equal values but different source-study/frame provenance. A successful M2 completion must precede visible M2 progress; changing that completion to blocked invalidates the evidence. Source animation and logical steps carry no time units or transport claim.

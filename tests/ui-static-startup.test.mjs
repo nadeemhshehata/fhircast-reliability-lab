@@ -38,6 +38,8 @@ class Element {
   addEventListener(key, handler) { this.handlers.set(key, handler); }
   append(child) { child.parentElement = this; this.children.push(child); }
   focus() { document.activeElement = this; }
+  select() { this.selected = true; }
+  scrollIntoView() {}
   matches(selector) {
     const attr = selector.match(/^\[([^=\]]+)(?:="([^"]*)")?\]$/);
     if (attr) return this.attributes.has(attr[1]) && (attr[2] === undefined || this.getAttribute(attr[1]) === attr[2]);
@@ -65,7 +67,7 @@ class SVGElement extends Element {
   }
 }
 
-test('the exact static export boots with no optional API link and renders all four lessons', async () => {
+test('the exact static export boots with no optional API link and renders all five lessons', async () => {
   const output = mkdtempSync(join(tmpdir(), 'context-static-contract-'));
   try {
     const root = fileURLToPath(new URL('..', import.meta.url));
@@ -82,8 +84,18 @@ test('the exact static export boots with no optional API link and renders all fo
       querySelectorAll: () => [], addEventListener() {}, createElementNS: () => new Element(),
     };
     document.activeElement = document.body;
-    globalThis.window = {matchMedia: () => ({matches: true}), addEventListener() {}, setTimeout, clearTimeout};
-    globalThis.location = {search: ''};
+    const windowHandlers = new Map();
+    globalThis.location = new URL('https://example.test/fhircast-reliability-lab/#v=1&case=switch&action=a4');
+    const entries = [location.href]; let entry = 0;
+    const history = {
+      replaceState(state, title, url) { location = new URL(url, location.href); entries[entry] = location.href; },
+      pushState(state, title, url) { location = new URL(url, location.href); entries.splice(++entry); entries.push(location.href); },
+      back() { if (entry > 0) { location = new URL(entries[--entry]); windowHandlers.get('popstate')(); } },
+      forward() { if (entry + 1 < entries.length) { location = new URL(entries[++entry]); windowHandlers.get('popstate')(); } },
+    };
+    globalThis.window = {matchMedia: () => ({matches: true}), addEventListener: (name, handler) => windowHandlers.set(name, handler), setTimeout, clearTimeout, history};
+    let copied;
+    Object.defineProperty(globalThis, 'navigator', {configurable:true, value:{clipboard:{writeText:async value => {copied=value;}}}});
     globalThis.requestAnimationFrame = () => { throw Error('Reduced motion must not schedule animation frames'); };
     globalThis.cancelAnimationFrame = () => {};
     const requests = [];
@@ -102,6 +114,8 @@ test('the exact static export boots with no optional API link and renders all fo
     assert.match(elements.get('scenario-tabs').innerHTML, /Close &amp; reopen/);
     assert.match(elements.get('evidence-overview').innerHTML, /587/);
     assert.equal(requests.length, 3);
+    assert.equal(elements.get('player-position').textContent, '04 / 06');
+    assert.equal(elements.get('play-label').textContent, 'Play', 'restored moments must never autoplay');
     const activate = (container, attribute, value, listener = container) => {
       const parent = elements.get(container);
       const button = parent.querySelectorAll(`[${attribute}]`).find(node => node.getAttribute(attribute) === String(value));
@@ -119,5 +133,30 @@ test('the exact static export boots with no optional API link and renders all fo
     activate('scenario-tabs', 'data-scenario', 'reconnect');
     activate('outcome-legend', 'data-outcome', 'timed_out', 'evidence');
     assert.match(elements.get('outcome-explanation').innerHTML, /Timeout fraction/);
+    assert.equal(entries.length, 2, 'deliberate case change pushes history, scrubbing replaces');
+    history.back();
+    assert.equal(elements.get('player-position').textContent, '02 / 06');
+    assert.equal(elements.get('play-label').textContent, 'Play');
+    history.forward();
+    assert.equal(elements.get('player-position').textContent, '01 / 07');
+    assert.equal(entries.length, 2, 'history restore must not create another entry');
+    await elements.get('copy-moment').handlers.get('click')();
+    assert.equal(copied, 'https://example.test/fhircast-reliability-lab/#v=1&case=reconnect&action=r1');
+    location.hash = '#v=9&case=switch&action=a4'; windowHandlers.get('hashchange')();
+    assert.match(elements.get('error').textContent, /version is not available/);
+    assert.equal(elements.get('player-position').textContent, '01 / 06');
+    assert.equal(elements.get('play-label').textContent, 'Play');
+    activate('scenario-tabs','data-scenario','provenance');
+    activate('source-race','data-source-action','p6');
+    assert.match(elements.get('source-race').innerHTML,/WRONG SOURCE FRAME/);
+    assert.match(elements.get('source-race').innerHTML,/S2 \/ FRAME 42/);
+    assert.match(elements.get('architecture').innerHTML,/Report D to local fixture to image controller/);
+    assert.match(elements.get('architecture').innerHTML,/>SELECT<|>LOOKUP<|>COMMIT</);
+    assert.doesNotMatch(elements.get('architecture').innerHTML,/>HTTP<|>WS<|>STATE</);
+    await elements.get('copy-moment').handlers.get('click')();
+    assert.equal(elements.get('moment-result').hidden,false);
+    activate('source-race','data-source-action','p7');
+    assert.equal(elements.get('moment-result').hidden,true,'a copied URL must not remain stale after changing moment');
+    assert.doesNotMatch(elements.get('source-race').innerHTML,/WRONG SOURCE FRAME/);
   } finally { rmSync(output, {recursive: true, force: true}); }
 });

@@ -1,0 +1,12 @@
+{
+  "case": "stay", "topic": "t1",
+  "request_actions": ["a1", "a2", "a6"],
+  "checkpoints": [
+    {"action":"a1","view":{"patient":"P1","report":"A","studies":["S1"]},"visible":[]},
+    {"action":"a2","view":{"patient":"P1","report":"A","studies":["S1"]},"visible":[],"saved":{"report":"A","measurement":"M1","value":7,"unit":"mm"}},
+    {"action":"a3","view":{"patient":"P1","report":"A","studies":["S1"]},"visible":[]},
+    {"action":"a4","view":{"patient":"P1","report":"A","studies":["S1"]},"visible":[{"report":"A","measurement":"M1","value":7,"unit":"mm"}]},
+    {"action":"a5","view":{"patient":"P1","report":"A","studies":["S1"]},"visible":[{"report":"A","measurement":"M1","value":7,"unit":"mm"}]},
+    {"action":"a6","view":{"patient":"P1","report":"A","studies":["S1"]},"visible":[{"report":"A","measurement":"M1","value":7,"unit":"mm"}]}
+  ]
+}

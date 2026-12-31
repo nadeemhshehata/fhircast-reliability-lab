@@ -107,5 +107,5 @@ def test_browser_model_contracts_with_node():
     node = shutil.which("node")
     if not node:
         pytest.skip("Node is optional locally; run node --test tests/ui-model.test.mjs for UI model checks")
-    result = subprocess.run([node, "--test", str(ROOT / "tests/ui-model.test.mjs"), str(ROOT / "tests/ui-static-startup.test.mjs")], capture_output=True, text=True, timeout=30)
+    result = subprocess.run([node, "--test", str(ROOT / "tests/ui-model.test.mjs"), str(ROOT / "tests/ui-static-startup.test.mjs"), str(ROOT / "tests/ui-routes.test.mjs")], capture_output=True, text=True, timeout=30)
     assert result.returncode == 0, result.stdout + result.stderr

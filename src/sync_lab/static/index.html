@@ -24,7 +24,7 @@
           <p class="eyebrow"><span class="eyebrow-dot"></span> Context synchronization / FHIRcast</p>
           <h1 id="hero-title">The report changed.<br><em>The callback didn’t.</em></h1>
           <p class="hero-description">A measurement is saved correctly. Then the user switches reports before the screen update finishes. Follow the same work through two applications — and catch the wrong frame.</p>
-          <div class="hero-actions"><a class="button button-primary" href="#experiment" id="start-story">Start the guided replay <span aria-hidden="true">↗</span></a><a class="text-link" href="#evidence">Inspect the measured evidence <span aria-hidden="true">↓</span></a></div>
+          <div class="hero-actions"><a class="button button-primary" href="#experiment" id="start-story">Start the guided replay <span aria-hidden="true">↗</span></a><a class="text-link source-feature-link" href="#experiment" id="start-source-race">Try the two-frame race ↗</a><a class="text-link" href="#evidence">Inspect the measured evidence <span aria-hidden="true">↓</span></a></div>
           <p class="hero-footnote">Entirely synthetic inputs. A real software race, made visible.</p>
         </div>
         <div class="hero-identity" aria-label="The same patient has two distinct report and study identities">
@@ -56,7 +56,7 @@
             <div id="lesson-question" class="lesson-question" hidden></div>
             <div id="lesson-feedback" class="lesson-feedback" role="status" hidden></div>
             <div id="lesson-takeaway" class="lesson-takeaway" hidden></div>
-            <div class="story-legend"><p>READ THE COLORS</p><span><i class="legend-dot report-a-dot"></i> Report A / study S1</span><span><i class="legend-dot report-b-dot"></i> Report B / study S2</span><span><i class="legend-dot pending-dot"></i> Queued display work</span><span><i class="legend-dot wrong-dot"></i> Incorrect or obsolete effect</span></div>
+            <div class="story-legend" id="story-legend"><p>READ THE COLORS</p><span><i class="legend-dot report-a-dot"></i> Report A / study S1</span><span><i class="legend-dot report-b-dot"></i> Report B / study S2</span><span><i class="legend-dot pending-dot"></i> Queued display work</span><span><i class="legend-dot wrong-dot"></i> Incorrect or obsolete effect</span></div>
             <button class="text-button" id="jump-to-fault">Jump to fault <span aria-hidden="true">↗</span></button>
           </aside>
           <div class="simulator">
@@ -67,15 +67,16 @@
               <div class="component-explanation"><strong id="component-title">Viewer / driver</strong><span id="component-body"></span></div>
               <p class="diagram-note"><span aria-hidden="true">↳</span> Packets explain logical order. Animation duration is illustrative, not measured latency.</p>
             </section>
-            <div class="screens" id="screens" aria-label="Unsafe and guarded application displays"></div>
-            <div class="work-grid">
+            <section id="source-race" class="source-race" hidden aria-label="Report to source frame race"></section><div class="screens" id="screens" aria-label="Unsafe and guarded application displays"></div>
+            <div class="work-grid" id="work-grid">
               <section class="ownership-card" aria-labelledby="ownership-title"><div class="card-title-row"><div><p class="panel-kicker">AUTHORITATIVE CONTENT</p><h3 id="ownership-title">Saved at the hub</h3></div><span class="small-tag">Separate from the screen</span></div><div id="ownership"></div></section>
               <section class="queue-card" aria-labelledby="queue-title"><div class="card-title-row"><div><p class="panel-kicker">ASYNCHRONOUS WORK</p><h3 id="queue-title">The callback queue</h3></div><span class="small-tag" id="queue-count">0 pending</span></div><div id="callback-queue"></div></section>
             </div>
-            <section class="guard-card" aria-labelledby="guard-title"><div class="card-title-row"><div><p class="panel-kicker">CHECK AGAIN AT THE MUTATION BOUNDARY</p><h3 id="guard-title">May this callback write now?</h3></div><span id="guard-verdict" class="guard-verdict">No callback queued</span></div><p id="guard-scope" class="guard-scope"></p><div id="guard-checks" class="guard-checks"></div><p class="guard-footnote">Every condition must pass. Checking happens immediately before writing, with no asynchronous gap between the check and the mutation.</p></section>
+            <section class="guard-card" id="guard-card" aria-labelledby="guard-title"><div class="card-title-row"><div><p class="panel-kicker">CHECK AGAIN AT THE MUTATION BOUNDARY</p><h3 id="guard-title">May this callback write now?</h3></div><span id="guard-verdict" class="guard-verdict">No callback queued</span></div><p id="guard-scope" class="guard-scope"></p><div id="guard-checks" class="guard-checks"></div><p class="guard-footnote">Every condition must pass. Checking happens immediately before writing, with no asynchronous gap between the check and the mutation.</p></section>
           </div>
         </div>
-        <div class="trace-tools"><span>Inspect the recording, not just the animation.</span><div><label class="file-button">Import trace<input id="trace-file" type="file" accept="application/json,.json" aria-label="Import a local replay JSON"></label><button id="export-trace" class="quiet-button">Export this trace <span aria-hidden="true">↓</span></button><button id="shortcuts-button" class="quiet-button" aria-haspopup="dialog">Keyboard shortcuts</button></div></div>
+        <div class="trace-tools"><span>Inspect the recording, not just the animation.</span><div><label class="file-button">Import trace<input id="trace-file" type="file" accept="application/json,.json" aria-label="Import a local replay JSON"></label><button id="copy-moment" class="quiet-button">Copy this moment ↗</button><button id="export-trace" class="quiet-button">Export this trace <span aria-hidden="true">↓</span></button><button id="shortcuts-button" class="quiet-button" aria-haspopup="dialog">Keyboard shortcuts</button></div></div>
+        <div class="moment-result" id="moment-result" hidden><label for="moment-url">Share this paused recording</label><input id="moment-url" readonly aria-label="Selectable moment URL"><p id="moment-status" role="status"></p></div>
         <details class="raw-inspector" id="raw-inspector"><summary>Open the exact state and callback evidence <span aria-hidden="true">+</span></summary><p>These fields come from the trace. The visual explanation does not decide correctness or change the recorded outcome.</p><pre id="raw-state" tabindex="0"></pre></details>
       </section>
 

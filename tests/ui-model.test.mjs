@@ -140,3 +140,27 @@ test('debug attempt markup and inconsistent completion records are rejected befo
     assert.equal(frameFor(good, 6).modes.guarded.state.visible.M2.value, 5);
   }
 });
+
+
+test('source selection exposes the wrong frame despite equal7mm values, then clears both',()=>{
+  const trace=prepareReplay(scenarios.provenance);
+  const before=frameFor(trace,4),late=frameFor(trace,5),clear=frameFor(trace,6);
+  assert.equal(before.modes.guarded.debug.selection.highlight.frame_number,42);
+  assert.equal(late.modes.naive.debug.selection.selected,'M2');
+  assert.equal(late.modes.naive.debug.selection.highlight.frame_number,17);
+  assert.equal(late.modes.naive.debug.selection.wrong_source,true);
+  assert.equal(late.modes.guarded.debug.selection.highlight.frame_number,42);
+  assert.equal(late.modes.guarded.debug.selection.attempts.at(-1).result,'blocked');
+  for(const mode of ['naive','guarded']){
+    assert.equal(late.modes[mode].state.visible.M1.value,7);
+    assert.equal(late.modes[mode].state.visible.M2.value,7);
+    assert.equal(clear.modes[mode].debug.selection.highlight,null);
+  }
+});
+
+test('untrusted selection counters cannot become markup in the source panel',()=>{
+  const candidate=clone(scenarios.provenance);
+  const point=candidate.trials[0].events.find(event=>event.phase==='checkpoint'&&event.action==='p3');
+  point.debug.selection.jobs[0].generation='<strong>untrusted</strong>';
+  assert.throws(()=>prepareReplay(candidate),/Invalid replay/);
+});

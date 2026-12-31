@@ -1,8 +1,7 @@
 """Display ownership checked atomically immediately before every mutation."""
 from copy import deepcopy
 from dataclasses import dataclass
-from .protocol import Identity, envelope, parse_identity, parse_updates
-import math
+from .protocol import Identity, ProtocolError, envelope, parse_identity, parse_updates, validate_snapshot
 
 @dataclass(frozen=True)
 class Callback:
@@ -32,8 +31,10 @@ class Subscriber:
         self.finished = set()
         self.notification_epoch = 0
         self.recovery = 0
+        self.validation_error = None
+        self.validation_failures = []
     def state(self):
-        return {"view": self.active.as_dict() if self.active else None, "visible": deepcopy(self.visible), "generation": self.generation, "session": self.session, "ready": self.ready, "warning": self.warning, "version": self.version}
+        return {"view": self.active.as_dict() if self.active else None, "visible": deepcopy(self.visible), "generation": self.generation, "session": self.session, "ready": self.ready, "warning": self.warning, "version": self.version, "validation_error": deepcopy(self.validation_error)}
     def disconnect(self):
         self.session += 1
         self.recovery += 1
@@ -43,38 +44,65 @@ class Subscriber:
     def block(self, message):
         self.ready = False
         self.warning = message
+    def reject_snapshot(self, detail, event_id=None):
+        failure = {"kind": "snapshot_rejected", "detail": str(detail), "event_id": event_id}
+        self.validation_error = failure
+        self.validation_failures.append(deepcopy(failure))
+        self.generation += 1
+        self.recovery += 1
+        self.ready = False
+        self.visible = {}
+        self.warning = "Snapshot rejected: " + str(detail) + ". Reconciliation required; editing disabled"
+
     def receive(self, notification):
-        topic, kind, stamp, context = envelope(notification)
-        if topic != self.topic:
-            return []
-        if notification["id"] in self.seen or notification["event"].get("context.versionId") == self.version:
-            return []
-        if self.boundary is not None and stamp < self.boundary:
-            return []
-        self.notification_epoch += 1
-        if kind.endswith("update"):
-            if not self.ready or self.active is None or notification["event"].get("context.priorVersionId") != self.version:
-                self.block("Version gap: reconciliation required")
+        try:
+            topic, kind, stamp, context = envelope(notification)
+            if topic != self.topic:
                 return []
-            updates = parse_updates(notification, self.active)
-            jobs = []
-            for mid, row in updates.items():
-                key = (self.active, mid)
-                revision = self.revisions.get(key, 0) + 1
-                self.revisions[key] = revision
-                jobs.append(Callback(self.active, self.generation, self.session, mid, revision, notification["id"], deepcopy(row)))
-        else:
-            identity = parse_identity(notification)
-            self.generation += 1
-            self.active = None if kind.endswith("close") else identity
-            snapshot = notification.get("lab.snapshot", {})
-            self.visible = deepcopy(snapshot.get("rows", {})) if self.active else {}
-            self.ready, self.warning = True, ""
-            self.boundary = stamp
-            jobs = []
-        self.version = notification["event"]["context.versionId"]
-        self.seen.add(notification["id"])
-        return jobs
+            if notification["id"] in self.seen or notification["event"].get("context.versionId") == self.version:
+                return []
+            if self.boundary is not None and stamp < self.boundary:
+                return []
+            self.notification_epoch += 1
+            version = notification["event"].get("context.versionId")
+            if not isinstance(version, str) or not version:
+                raise ProtocolError("notification version required")
+            if kind.endswith("update"):
+                if not self.ready or self.active is None or notification["event"].get("context.priorVersionId") != self.version:
+                    self.block("Version gap: reconciliation required")
+                    return []
+                updates = parse_updates(notification, self.active)
+                if "lab.snapshot" in notification:
+                    validate_snapshot(notification["lab.snapshot"], self.topic, expected_identity=self.active,
+                                      expected_version=version, expected_stamp=stamp)
+                jobs, revisions = [], self.revisions.copy()
+                for mid, row in updates.items():
+                    key = (self.active, mid)
+                    revision = revisions.get(key, 0) + 1
+                    revisions[key] = revision
+                    jobs.append(Callback(self.active, self.generation, self.session, mid, revision, notification["id"], deepcopy(row)))
+                self.revisions = revisions
+            else:
+                anchor = parse_identity(notification)
+                if kind.endswith("close") and anchor != self.active:
+                    raise ProtocolError("close notification is not for the active report")
+                expected = None if kind.endswith("close") else anchor
+                candidate = validate_snapshot(notification.get("lab.snapshot"), self.topic,
+                    expected_identity=expected, expected_version=version, expected_stamp=stamp)
+                self.generation += 1
+                self.active = candidate.identity
+                self.visible = deepcopy(candidate.rows)
+                self.ready, self.warning, self.validation_error = True, "", None
+                self.boundary = stamp
+                jobs = []
+            self.version = version
+            self.seen.add(notification["id"])
+            return jobs
+        except (ProtocolError, TypeError, ValueError, KeyError, AttributeError) as exc:
+            event_id = notification.get("id") if isinstance(notification, dict) else None
+            self.reject_snapshot(str(exc), event_id)
+            return []
+
     def finish(self, job):
         effect_key = (job.event_id, job.measurement, job.generation, job.session)
         reason = "applied"
@@ -104,49 +132,26 @@ class Subscriber:
         self.warning = "Reconciling current context; editing disabled"
         return self.recovery, self.notification_epoch
     def install_snapshot(self, snapshot, token):
-        if token != (self.recovery, self.notification_epoch) or snapshot.get("topic") != self.topic:
+        if token != (self.recovery, self.notification_epoch):
             return False
-        raw = snapshot.get("identity")
-        if raw:
-            identity = Identity(raw["topic"], raw["report"], raw["patient"], tuple(sorted(raw["studies"])))
-            # Revalidate the resources, independent of the convenience identity extension.
-            from .fixtures import stamp
-            parsed = parse_identity({"id": "recovery", "timestamp": snapshot.get("timestamp") or stamp(0), "event": {"hub.topic": self.topic, "hub.event": "DiagnosticReport-open", "context": snapshot["context"]}})
-            if identity != parsed:
-                return False
-        else:
-            identity = None
-        rows = snapshot.get("rows", {})
-        content = snapshot.get("content", {})
-        if not isinstance(rows, dict) or content.get("resourceType") != "Bundle" or content.get("type") != "collection":
+        try:
+            candidate = validate_snapshot(snapshot, self.topic)
+            if self.boundary is not None and candidate.boundary is None:
+                raise ProtocolError("unversioned empty snapshot cannot replace confirmed context")
+            if self.boundary is not None and candidate.boundary is not None and candidate.boundary < self.boundary:
+                raise ProtocolError("snapshot predates last confirmed context")
+        except ProtocolError as exc:
+            self.reject_snapshot(str(exc))
             return False
-        entries = content.get("entry", [])
-        if not isinstance(entries, list) or any(not isinstance(e, dict) or "request" in e for e in entries):
-            return False
-        if identity:
-            content_context = [entry.get("resource") for entry in snapshot.get("context", []) if entry.get("key") == "content"]
-            if snapshot.get("context.type") != "DiagnosticReport" or content_context != [content]:
-                return False
-            if any(e.get("resource", {}).get("resourceType") != "Observation" for e in entries):
-                return False
-            for mid, row in rows.items():
-                if (not isinstance(row, dict) or row.get("measurement") != mid or row.get("report") != identity.report or row.get("origin") != identity.as_dict()
-                    or not isinstance(row.get("value"), (int, float)) or isinstance(row["value"], bool) or not math.isfinite(row["value"]) or not isinstance(row.get("unit"), str)):
-                    return False
-            expected = {mid: {"value": row["value"], "unit": row["unit"]} for mid, row in rows.items()}
-            actual = {e.get("resource", {}).get("id"): e.get("resource", {}).get("valueQuantity") for e in entries}
-            if len(entries) != len(actual) or actual != expected:
-                return False
-        elif rows or entries:
+        # No await between the final epoch check and atomic state replacement.
+        if token != (self.recovery, self.notification_epoch):
             return False
         self.generation += 1
-        self.active = identity
-        self.visible = deepcopy(rows) if identity else {}
-        self.version = snapshot.get("context.versionId")
-        self.ready, self.warning = True, ""
-        if snapshot.get("timestamp"):
-            from datetime import datetime
-            self.boundary = datetime.fromisoformat(snapshot["timestamp"])
+        self.active = candidate.identity
+        self.visible = deepcopy(candidate.rows)
+        self.version = candidate.version
+        self.boundary = candidate.boundary
+        self.ready, self.warning, self.validation_error = True, "", None
         return True
 
 async def reconcile(client, http, base, attempts=3):

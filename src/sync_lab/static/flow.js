@@ -30,14 +30,16 @@ export function renderFlow(container, frame, lesson, selected, {motion = true, s
   };
   const ready = frame.modes.guarded.state.ready;
   const active = lesson.focus;
-  const pending = frame.modes.guarded.debug.jobs.filter(job => job.status === 'pending').length;
+  const sourceSelection=frame.modes.guarded.debug.selection;
+  const pending = sourceSelection ? sourceSelection.jobs.filter(job=>!sourceSelection.attempts.some(attempt=>attempt.request_id===job.request_id)).length : frame.modes.guarded.debug.jobs.filter(job => job.status === 'pending').length;
+  const sourceLabels={viewer:['REPORT D','Selects a resource'],hub:['LOCAL FIXTURE','Resolves one owned source'],reporter:['IMAGE VIEWER','Commits current selection'],observer:['SOURCE CHECK','Verifies study and frame']};
   const routes = lesson.flow === 'callback' ? ['callback', 'receipt', 'return']
     : lesson.flow === 'disconnect' ? []
     : lesson.flow === 'recovery' ? ['request', 'notification', 'receipt', 'return']
     : !ready ? ['request'] : ['request', 'notification', 'receipt', 'return'];
   container.innerHTML = `<div class="flow-viewport ${compact ? 'compact' : ''}" ${compact ? '' : 'tabindex="0"'} aria-label="Architecture diagram with four selectable components.">
     <svg viewBox="${compact ? '0 0 430 440' : '0 0 1100 216'}" role="group" aria-labelledby="flow-title flow-desc">
-      <title id="flow-title">Viewer to hub to reporting application to independent observer</title>
+      <title id="flow-title">${sourceSelection ? 'Report D to local fixture to image controller to independent source check' : 'Viewer to hub to reporting application to independent observer'}</title>
       <desc id="flow-desc">${esc(lesson.title)}. ${esc(lesson.body)}. Packet animation explains logical ordering, not measured time.</desc>
       <defs><marker id="flow-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 6 3 0 6" fill="none" stroke="currentColor" stroke-width="1.4"/></marker></defs>
       <path class="wire ${routes.includes('request') ? 'wire-active' : ''}" id="wire-request" d="${paths.request}"/>
@@ -45,17 +47,17 @@ export function renderFlow(container, frame, lesson, selected, {motion = true, s
       <path class="wire ${routes.includes('receipt') ? 'wire-active' : ''}" id="wire-receipt" d="${paths.receipt}"/>
       <path class="wire return-wire ${routes.includes('return') ? 'wire-active' : ''}" id="wire-return" d="${paths.return}"/>
       <path class="wire callback-wire ${lesson.flow === 'callback' || pending ? 'wire-queued' : ''}" id="wire-callback" d="${paths.callback}"/>
-      <text class="wire-label" x="${compact ? 215 : 266}" y="${compact ? 78 : 96}" text-anchor="middle">HTTP</text>
-      <text class="wire-label" x="${compact ? 338 : 534}" y="${compact ? 190 : 96}" text-anchor="middle">WS</text>
-      <text class="wire-label" x="${compact ? 215 : 820}" y="${compact ? 278 : 96}" text-anchor="middle">STATE</text>
-      <text class="wire-label return-label" x="${compact ? 215 : 532}" y="${compact ? 425 : 210}" text-anchor="middle">verified receipt returns to the driver</text>
-      <text class="queue-wire-label" x="${compact ? 320 : 677}" y="${compact ? 389 : 18}" text-anchor="middle">${pending ? `${pending} callback${pending > 1 ? 's' : ''} held` : lesson.flow === 'callback' ? 'callback reaches commit check' : 'asynchronous display work'}</text>
-      ${nodes.map(([id, x, width, number, title, subtitle, y]) => `<g class="flow-node ${id === active ? 'flow-node-active' : ''} ${id === selected ? 'flow-node-selected' : ''} ${id === 'reporter' && !ready ? 'flow-node-blocked' : ''}" data-component="${id}" role="button" tabindex="0" aria-label="Explain ${esc(COMPONENTS[id].title)}" transform="translate(${x} ${y})">
+      <text class="wire-label" x="${compact ? 215 : 266}" y="${compact ? 78 : 96}" text-anchor="middle">${sourceSelection ? 'SELECT' : 'HTTP'}</text>
+      <text class="wire-label" x="${compact ? 338 : 534}" y="${compact ? 190 : 96}" text-anchor="middle">${sourceSelection ? 'LOOKUP' : 'WS'}</text>
+      <text class="wire-label" x="${compact ? 215 : 820}" y="${compact ? 278 : 96}" text-anchor="middle">${sourceSelection ? 'COMMIT' : 'STATE'}</text>
+      <text class="wire-label return-label" x="${compact ? 215 : 532}" y="${compact ? 425 : 210}" text-anchor="middle">${sourceSelection ? 'source provenance checked against current selection' : 'verified receipt returns to the driver'}</text>
+      <text class="queue-wire-label" x="${compact ? 320 : 677}" y="${compact ? 389 : 18}" text-anchor="middle">${pending ? `${pending} ${sourceSelection ? 'image lookup' : 'callback'}${pending > 1 ? 's' : ''} held` : lesson.flow === 'callback' ? `${sourceSelection ? 'image lookup' : 'callback'} reaches commit check` : 'asynchronous display work'}</text>
+      ${nodes.map(([id, x, width, number, title, subtitle, y]) => `<g class="flow-node ${id === active ? 'flow-node-active' : ''} ${id === selected ? 'flow-node-selected' : ''} ${id === 'reporter' && !ready ? 'flow-node-blocked' : ''}" data-component="${id}" role="button" tabindex="0" aria-label="Explain ${esc(sourceSelection ? sourceLabels[id][0] : COMPONENTS[id].title)}" transform="translate(${x} ${y})">
         <rect class="node-background" width="${width}" height="91" rx="13"/>
         <g class="node-icon" transform="translate(17 19)">${icons[id]}</g>
         <text class="node-number" x="${width - 17}" y="25" text-anchor="end">${number}</text>
-        <text class="node-name" x="17" y="57">${title}</text>
-        <text class="node-description" x="17" y="75">${subtitle}</text>
+        <text class="node-name" x="17" y="57">${sourceSelection?sourceLabels[id][0]:title}</text>
+        <text class="node-description" x="17" y="75">${sourceSelection?sourceLabels[id][1]:subtitle}</text>
       </g>`).join('')}
       <g class="packets" aria-hidden="true"></g>
     </svg></div>`;

@@ -1,13 +1,15 @@
 import {prepareReplay, frameFor, guardChecks, sameIdentity, escapeHTML as esc, evidenceForLoad} from './trace-model.js';
-import {STORIES, COMPONENTS, OUTCOMES} from './story.js';
+import {STORIES, COMPONENTS, SOURCE_COMPONENTS, OUTCOMES} from './story.js';
 import {renderFlow} from './flow.js';
+import {renderSourceRace} from './source-view.js';
+import {momentHash, parseMoment} from './routes.js';
 
 const $ = id => document.getElementById(id);
 const config = JSON.parse($('lab-config').textContent);
 const app = {
   traces: new Map(), sources: new Map(), scenario: 'switch', index: 0, mode: 'guided',
   playing: false, timer: null, speed: 1, component: 'viewer', inspectedJob: null,
-  answers: new Map(), evidence: null, load: 1, outcome: 'completed', stopFlow: () => {},
+  answers: new Map(), imported: new Set(), restoringRoute: false, evidence: null, load: 1, outcome: 'completed', stopFlow: () => {},
   reduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
 };
 const reasonText = {
@@ -48,20 +50,44 @@ function togglePlayback() {
   if (app.index === trace().schedule.length - 1) go(0, false);
   app.playing = true; renderPlay(); schedulePlayback();
 }
-function go(index, stop = true) {
+function go(index, stop = true, historyMode = 'replace') {
   if (!trace()) return;
   if (stop) pause();
+  $('moment-result').hidden = true; $('moment-status').textContent = '';
   app.index = Math.max(0, Math.min(trace().schedule.length - 1, index));
   app.component = story().steps[app.index].focus;
   app.inspectedJob = null;
   render();
+  if (historyMode !== 'none') writeMoment(historyMode);
   announce(`Step ${app.index + 1} of ${trace().schedule.length}. ${story().steps[app.index].title}`);
 }
-function chooseScenario(id) {
+function chooseScenario(id, recordHistory = true) {
   if (!app.traces.has(id)) return;
-  pause(); app.scenario = id; app.index = 0; app.inspectedJob = null;
+  pause(); $('moment-result').hidden = true; $('moment-status').textContent = ''; app.scenario = id; app.index = 0; app.inspectedJob = null;
   app.component = STORIES[id].steps[0].focus;
   render(); error('');
+  if (recordHistory) writeMoment('push');
+}
+function writeMoment(mode = 'replace') {
+  if (app.restoringRoute || !trace() || !window.history || app.imported.has(app.scenario)) return;
+  const hash = momentHash({case: app.scenario, action: trace().schedule[app.index].action});
+  if (location.hash === hash) return;
+  const method = mode === 'push' ? 'pushState' : 'replaceState';
+  window.history[method]({case: app.scenario, action: trace().schedule[app.index].action}, '', `${location.pathname || ''}${location.search || ''}${hash}`);
+}
+function restoreMoment() {
+  if (!app.traces.size) return;
+  const cases = Object.fromEntries([...app.traces].map(([id, item]) => [id, item.schedule.map(step => step.action)]));
+  const route = parseMoment(location.hash, cases);
+  if (!route.isRoute) return;
+  app.restoringRoute = true; pause();
+  chooseScenario(route.state.case, false);
+  go(trace().schedule.findIndex(step => step.action === route.state.action), true, 'none');
+  app.restoringRoute = false;
+  if (route.notices.length) error(route.notices.join(' '));
+  announce(`Restored paused moment: ${route.state.case}, ${route.state.action}. ${route.notices.join(' ')}`);
+  $('scrubber').focus({preventScroll:true});
+  (app.scenario === 'provenance' ? $('source-race') : $('screens')).scrollIntoView({block:'start',behavior:'auto'});
 }
 function setMode(mode) {
   app.mode = mode;
@@ -73,6 +99,9 @@ function setMode(mode) {
 }
 function renderLesson() {
   const lesson = story().steps[app.index];
+  $('story-legend').innerHTML = app.scenario === 'provenance'
+    ? '<p>READ THE SOURCES</p><span><i class="legend-dot report-a-dot"></i>M1 / S1 / frame17</span><span><i class="legend-dot report-b-dot"></i>M2 / S2 / frame42</span><span><i class="legend-dot pending-dot"></i>Held source lookup</span><span><i class="legend-dot wrong-dot"></i>Wrong source image</span>'
+    : '<p>READ THE COLORS</p><span><i class="legend-dot report-a-dot"></i>Report A / study S1</span><span><i class="legend-dot report-b-dot"></i>Report B / study S2</span><span><i class="legend-dot pending-dot"></i>Queued display work</span><span><i class="legend-dot wrong-dot"></i>Incorrect or obsolete effect</span>';
   $('lesson-number').textContent = `${app.mode === 'guided' ? 'STEP' : 'FRAME'} ${pad(app.index + 1)} / ${pad(trace().schedule.length)}`;
   $('lesson-progress-dots').className = 'lesson-progress-dots';
   $('lesson-progress-dots').innerHTML = trace().schedule.map((_, index) => `<i class="lesson-dot ${index <= app.index ? 'done' : ''}"></i>`).join('');
@@ -176,9 +205,10 @@ function renderQueueAndChecks(frame) {
   ]).map(check => `<div class="guard-check ${checks.length ? check.pass ? 'pass' : 'fail' : 'neutral'}"><div class="check-state">${checks.length ? check.pass ? 'MATCH' : 'MISMATCH' : 'WAITING'}</div><h4>${esc(check.title)}</h4><div class="check-comparison">${checks.length ? `job: ${esc(check.expected)}<span>view: ${esc(check.actual)}</span>` : 'A callback carries its own identity.<span>Compare it when work arrives.</span>'}</div>${check.why ? `<p class="check-why">${esc(check.why)}</p>` : ''}</div>`).join('');
 }
 function renderComponent() {
-  $('component-title').textContent = COMPONENTS[app.component].title;
-  $('component-body').textContent = COMPONENTS[app.component].body;
-  $('component-tabs').innerHTML = Object.entries(COMPONENTS).map(([id, component]) => `<button data-component="${id}" aria-pressed="${app.component === id}">${esc(component.title)}</button>`).join('');
+  const components = app.scenario === 'provenance' ? SOURCE_COMPONENTS : COMPONENTS;
+  $('component-title').textContent = components[app.component].title;
+  $('component-body').textContent = components[app.component].body;
+  $('component-tabs').innerHTML = Object.entries(components).map(([id, component]) => `<button data-component="${id}" aria-pressed="${app.component === id}">${esc(component.title)}</button>`).join('');
 }
 function render() {
   if (!trace()) return;
@@ -188,6 +218,11 @@ function render() {
   $('source-status').textContent = app.sources.get(app.scenario) || 'Saved synthetic trace';
   $('scenario-provenance').textContent = trace().tutorial ? 'Core-generated teaching schedule · not a timed run' : 'Synthetic replay · browser paint is not measured';
   renderLesson(); renderScreens(frame); renderOwnership(frame); renderQueueAndChecks(frame); renderComponent();
+  const sourceRace = app.scenario === 'provenance';
+  $('source-race').hidden = !sourceRace; $('screens').hidden = sourceRace;
+  $('work-grid').hidden = sourceRace; $('guard-card').hidden = sourceRace;
+  $('architecture-title').textContent = sourceRace ? 'Report selection → source lookup → image commit' : 'One request. Four responsibilities.';
+  if (sourceRace) renderSourceRace($('source-race'), frame);
   $('active-action').textContent = `${frame.step.action} · ${frame.step.kind}`;
   app.stopFlow();
   app.stopFlow = renderFlow($('architecture'), frame, lesson, app.component, {motion: !app.reduced, speed: app.speed});
@@ -199,6 +234,8 @@ function render() {
   $('player-action').textContent = frame.step.label;
   $('step-timeline').innerHTML = trace().schedule.map((step, index) => `<button data-step="${index}" ${index === app.index ? 'aria-current="step"' : ''} aria-label="Step ${index + 1}: ${esc(step.label)}"><b>${pad(index + 1)}</b>${esc(shortLabel(step, index))}</button>`).join('');
   $('raw-state').textContent = JSON.stringify({action: frame.step, naive: frame.modes.naive.point, guarded: frame.modes.guarded.point, callback_attempts_at_this_step: ['naive', 'guarded'].map(mode => ({mode, attempt: frame.modes[mode].currentAttempt || null}))}, null, 2);
+  $('copy-moment').disabled = app.imported.has(app.scenario);
+  $('copy-moment').title = app.imported.has(app.scenario) ? 'Imported traces are not hosted. Export the JSON to share its exact contents.' : 'Copy a versioned link to this paused moment';
   renderPlay();
 }
 function shortLabel(step, index) {
@@ -207,6 +244,7 @@ function shortLabel(step, index) {
     reconnect: ['Open A', 'Hold work', 'Disconnect', 'Viewer → B', 'Reconcile', 'Old callback', 'Fresh work'],
     revisions: ['Open A', '7 mm / r1', '9 mm / r2', '7 mm / r3', 'Finish r3', 'Finish r1', 'Finish r2'],
     lifetime: ['Open A', 'Hold work', 'Close A', 'New A view', 'Fresh 9 mm', 'Old callback'],
+    provenance: ['Report D', 'Two 7 mm sources', 'Hold M1', 'Select M2', 'M2 loads', 'Late M1', 'Clear'],
   };
   return names[app.scenario]?.[index] || step.action;
 }
@@ -290,7 +328,7 @@ $('trace-file').addEventListener('change', async event => {
     if (file.size > 5_000_000) throw new Error('Choose a trace smaller than 5 MB.');
     // Validate and clone the whole candidate before replacing the last good replay.
     const candidate = prepareReplay(JSON.parse(await file.text()));
-    app.traces.set(candidate.case, candidate); app.sources.set(candidate.case, 'Imported local trace · original fields preserved');
+    app.traces.set(candidate.case, candidate); app.imported.add(candidate.case); app.sources.set(candidate.case, 'Imported local trace · original fields preserved');
     chooseScenario(candidate.case); announce('Trace imported. The previous recording was replaced only after validation.');
   } catch (cause) { error(cause.message); }
   event.target.value = '';
@@ -311,12 +349,32 @@ document.addEventListener('keydown', event => {
   else if (event.key.toLowerCase() === 'e') setMode('explore');
   else if (event.key === '?') { event.preventDefault(); $('shortcuts-dialog').showModal(); }
 });
+$('source-race').addEventListener('click', event => { const button=event.target.closest('[data-source-action]'); if (!button) return; const action=button.dataset.sourceAction; go(trace().schedule.findIndex(step=>step.action===action)); [...$('source-race').querySelectorAll('[data-source-action]')].find(node=>node.dataset.sourceAction===action)?.focus({preventScroll:true}); });
+$('start-source-race').addEventListener('click', event => { event.preventDefault(); chooseScenario('provenance'); go(2); $('experiment').scrollIntoView({behavior:app.reduced?'auto':'smooth'}); });
 $('evidence').addEventListener('click', event => {
   const load = event.target.closest('[data-load]'), outcome = event.target.closest('[data-outcome]');
   if (load) { app.load = Number(load.dataset.load); renderEvidence(); }
   if (outcome) { app.outcome = outcome.dataset.outcome; renderEvidence(); [...$('outcome-legend').querySelectorAll('[data-outcome]')].find(button => button.dataset.outcome === app.outcome)?.focus({preventScroll: true}); }
 });
-$('start-story').addEventListener('click', () => { if (trace()) { setMode('guided'); go(0); app.playing = true; renderPlay(); schedulePlayback(); } });
+$('start-story').addEventListener('click', event => { event.preventDefault(); if (trace()) { setMode('guided'); go(0); $('experiment').scrollIntoView({behavior: app.reduced ? 'auto' : 'smooth'}); app.playing = true; renderPlay(); schedulePlayback(); } });
+window.addEventListener('popstate', restoreMoment);
+window.addEventListener('hashchange', restoreMoment);
+$('copy-moment').addEventListener('click', async () => {
+  if (!trace() || app.imported.has(app.scenario)) return;
+  pause();
+  const url = new URL(location.href);
+  url.hash = momentHash({case: app.scenario, action: trace().schedule[app.index].action}).slice(1);
+  $('moment-result').hidden = false;
+  $('moment-url').value = url.href;
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(url.href);
+    $('moment-status').textContent = 'Copied. The link restores this recorded action, paused, without autoplay.';
+  } catch {
+    $('moment-status').textContent = 'Clipboard access is unavailable. Select and copy the URL above.';
+    $('moment-url').focus(); $('moment-url').select();
+  }
+});
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 window.addEventListener('pagehide', () => { pause(); app.stopFlow(); });
 let resizeTimer;
@@ -365,8 +423,9 @@ async function start() {
   if (!app.traces.size) { document.body.classList.remove('is-loading'); return; }
   const params = new URLSearchParams(location.search);
   const scenario = params.get('scenario');
-  chooseScenario(app.traces.has(scenario) ? scenario : 'switch');
+  chooseScenario(app.traces.has(scenario) ? scenario : 'switch', false);
   const requested = Number(params.get('step'));
-  if (Number.isInteger(requested) && requested > 0) go(requested - 1);
+  if (Number.isInteger(requested) && requested > 0) go(requested - 1, true, 'none');
+  restoreMoment();
 }
 start().catch(cause => { error(cause.message); document.body.classList.remove('is-loading'); });

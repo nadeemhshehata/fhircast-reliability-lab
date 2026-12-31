@@ -16,6 +16,9 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
       - run: python report_replay.py --test
       - run: python check_fixtures.py
       - name: Install package and test dependencies
@@ -25,6 +28,6 @@ jobs:
       - name: Run application tests, including loopback transport
         run: python -m pytest -q
       - name: Run browser trace and strict static DOM contracts
-        run: node --test tests/ui-model.test.mjs tests/ui-static-startup.test.mjs
+        run: node --test tests/ui-model.test.mjs tests/ui-static-startup.test.mjs tests/ui-routes.test.mjs
       - name: Build standalone Pages artifact without backend startup
         run: python tools/build_site.py --output dist

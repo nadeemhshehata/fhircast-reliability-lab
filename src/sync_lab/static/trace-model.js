@@ -4,6 +4,7 @@ export const ACTIONS = Object.freeze({
   reconnect: ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7'],
   revisions: ['e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7'],
   lifetime: ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'],
+  provenance: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7'],
 });
 const object = x => x !== null && typeof x === 'object' && !Array.isArray(x);
 const text = x => typeof x === 'string' && x.length > 0 && x.length < 1000;
@@ -66,6 +67,20 @@ export function validateReplay(value) {
         for (const rows of Object.values(point.debug.stores)) {
           if (!object(rows)) bad('saved content must be an object.');
           for (const [mid, row] of Object.entries(rows)) validateRow(mid, row, bad);
+        }
+        if (point.debug.selection !== undefined) {
+          const selection = point.debug.selection;
+          if (!object(selection) || !count(selection.epoch) || !(selection.selected === null || text(selection.selected))
+              || !['empty','loading','ready','cleared','blocked','invalidated','unresolved'].includes(selection.status)
+              || !Array.isArray(selection.bindings) || !Array.isArray(selection.jobs) || !Array.isArray(selection.attempts)) bad('source-selection state is invalid.');
+          const frame = binding => object(binding) && ['topic','report','study','observation'].every(key => text(binding[key]))
+            && count(binding.revision) && count(binding.frame_number) && binding.frame_number > 0
+            && ['x','y'].every(key => typeof binding[key] === 'number' && Number.isFinite(binding[key]) && binding[key] >= 0 && binding[key] <= 100);
+          if (!(selection.highlight === null || frame(selection.highlight)) || !selection.bindings.every(frame)) bad('source-frame binding is invalid.');
+          for (const attempt of selection.attempts) if (!object(attempt) || !['applied','blocked'].includes(attempt.result) || !text(attempt.reason)) bad('source-selection attempt is invalid.');
+          for (const request of selection.jobs) if (!object(request) || !text(request.request_id) || !identity(request.origin)
+              || !text(request.observation) || !text(request.study) || !count(request.epoch) || !count(request.revision)
+              || !count(request.generation) || !count(request.session)) bad('source-selection request is invalid.');
         }
         for (const job of point.debug.jobs) {
           if (!object(job) || !text(job.event_id) || !actions.includes(job.source_action) || !identity(job.origin)

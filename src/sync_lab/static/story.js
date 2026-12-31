@@ -70,3 +70,25 @@ export const OUTCOMES = {
   skipped: {label: 'Skipped', color: '#a7a59b', explanation: 'The scheduled request lacked its declared precondition. It stayed in the denominator.'},
   overflow: {label: 'Overflow', color: '#705783', explanation: 'The outstanding-request limit was reached. Work was recorded as overflow rather than silently dropped.'},
 };
+
+
+export const SOURCE_COMPONENTS = {
+  viewer: {title:'Report D / selection', body:'Two accepted Observations share the value7mm. Selecting one names an Observation and a source study, not just a number.'},
+  hub: {title:'Local source fixture', body:'The synthetic map resolves a tuple of topic, report, study, Observation ID and revision to one frame and coordinate. Missing or ambiguous bindings fail closed.'},
+  reporter: {title:'Image selection controller', body:'The last selection epoch wins. A delayed lookup must still match the connection, view lifetime, selected Observation, revision and exact resource when it completes.'},
+  observer: {title:'Independent source check', body:'The fixture independently expects M2/S2/frame42 after M2 resolves and after M1 arrives late. Clearing must remove both the selection and highlight.'},
+};
+STORIES.provenance = {
+  title:'Two rulers. Same value. Wrong frame.', label:'Source image race', number:'05', duration:'7 steps',
+  promise:'Equal measurements do not identify an image.',
+  takeaway:'The source is an identity tuple, not a number. The local controller checks the current selection epoch and source ownership at completion. These are synthetic frames, not clinical images or a vendor integration.',
+  steps:[
+    step('One report legitimately covers two studies.', 'Report D owns both S1 and S2. This is the positive multi-study case: an S2 Observation is valid here, even though it is invalid under report A.', 'request','viewer'),
+    step('Both measurements really are 7 mm.', 'M1 comes from S1/frame17. M2 comes from S2/frame42. The hub accepts and saves both; the distinct source references remain attached to the Observations.', 'save','hub'),
+    step('Select M1, but hold its image response.', 'The real local Python selection controller queues M1 with selection epoch1. No frame is highlighted until the lookup completes.', 'save','reporter'),
+    step('Select M2 before the first lookup finishes.', 'Selection epoch2 replaces epoch1. The old M1 request still exists, but it is no longer the current intent.', 'switch','viewer',{question:{prompt:'Both values are7mm. Can that make M1 a valid result for M2?',options:['Yes — either image explains the same value.','No — study, frame and selection identity differ.'],correct:1,explanation:'The number does not identify the source. The current request names M2/S2/frame42.'}}),
+    step('M2 resolves to the correct source.', 'Both panes show the synthetic S2/frame42 and highlight M2. This positive control proves that the guard allows valid navigation.', 'callback','reporter'),
+    step('Now release the delayed M1 response.', 'The unsafe pane jumps back to S1/frame17, despite M2 remaining selected. The guarded pane stays on S2/frame42 because the old selection epoch is obsolete.', 'callback','observer',{fault:true}),
+    step('Clear means clear the frame and highlight.', 'Both panes remove the selected reference and its source highlight. A delayed job cannot re-establish a cleared selection in the guarded controller.', 'close','reporter'),
+  ],
+};

@@ -14,4 +14,13 @@ This is an independent synthetic educational application. At the time of this ba
 
 The primary demo is [the hosted interactive lab](https://nadeemhshehata.github.io/fhircast-reliability-lab/). It provides four controlled lessons, selectable SVG architecture, saved-content ownership, inspectable callback guards, guided predictions, keyboard/scrubber playback and denominator-aware evidence charts. The independent static export builds from tracked files using Python's standard library. Local API mode remains available.
 
-Validation now includes 37 pytest cases and 12 Node model/static-startup contracts, with tests for malformed imports, strict missing elements and focus retention across dynamic controls. Original timed evidence remains unchanged and its exact source archive is available. Earlier MP4/PNG demonstrations are archival views of the previous interface.
+That teaching edition was validated with 37 pytest cases and 12 Node model/static-startup contracts, with tests for malformed imports, strict missing elements and focus retention across dynamic controls. Original timed evidence remains unchanged and its exact source archive is available. Earlier MP4/PNG demonstrations are archival views of the previous interface.
+
+
+## Snapshot trust, independent proof and source-image edition
+
+The current edition has **100 passing pytest cases and 18 Node contracts**. Shared validation now covers all snapshot entrances and prevents a malformed candidate from partially installing a different report. The independent switch judge enforces full provenance, exact ordered checkpoints and real callback progress. Reproduced corruptions and their revised results are documented in [the correctness review](CORRECTNESS_REVIEW.md).
+
+A fifth lesson executes the local Python source-image controller: two 7 mm resources in Report D resolve to different studies and fictional frames. Selection freshness is checked at commit, including view/session, exact resource edition and selection epoch. This is a synthetic local policy, not a FHIRcast-select implementation or DICOM viewer. The independent source judge requires actual applied effects to match visible frames.
+
+Stable case/action links restore paused moments, support Back/Forward and show a copyable fallback URL. The gallery receives deterministic real-engine switch and stay branch artifacts with hand-authored expected checkpoints. Original timed source archives and measurements are unchanged; no timings were rerun for this correctness edition.

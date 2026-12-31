@@ -1,0 +1,103 @@
+{
+  "original_correct": true,
+  "mutations": {
+    "topic": {
+      "correct": false,
+      "first_divergence": {
+        "action": "a3",
+        "kind": "wrong_context",
+        "field": "state.view",
+        "expected": {
+          "topic": "t1",
+          "patient": "P1",
+          "report": "B",
+          "studies": [
+            "S2"
+          ]
+        },
+        "actual": {
+          "topic": "other",
+          "report": "B",
+          "patient": "P1",
+          "studies": [
+            "S2"
+          ]
+        }
+      }
+    },
+    "extra": {
+      "correct": false,
+      "first_divergence": {
+        "action": null,
+        "kind": "checkpoint_sequence",
+        "field": "checkpoint action IDs",
+        "expected": [
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "a6"
+        ],
+        "actual": [
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a4",
+          "a5",
+          "a6"
+        ]
+      }
+    },
+    "reverse": {
+      "correct": false,
+      "first_divergence": {
+        "action": "a6",
+        "kind": "causal_order",
+        "field": "record_index",
+        "expected": "receipt/attempt before ordered checkpoint",
+        "actual": 1
+      }
+    },
+    "origin": {
+      "correct": false,
+      "first_divergence": {
+        "action": "a6",
+        "kind": "row_provenance_mismatch",
+        "field": "visible.M1.origin",
+        "expected": {
+          "topic": "t1",
+          "report": "A",
+          "patient": "P1",
+          "studies": [
+            "S1"
+          ]
+        },
+        "actual": {
+          "topic": "t1",
+          "report": "A",
+          "patient": "P1",
+          "studies": [
+            "S2"
+          ]
+        }
+      }
+    }
+  },
+  "foreign_snapshot_installed": false,
+  "inconsistent_open_state": {
+    "view": null,
+    "visible": {},
+    "generation": 1,
+    "session": 0,
+    "ready": false,
+    "warning": "Snapshot rejected: snapshot row projection IDs disagree. Reconciliation required; editing disabled",
+    "version": null,
+    "validation_error": {
+      "kind": "snapshot_rejected",
+      "detail": "snapshot row projection IDs disagree",
+      "event_id": "b"
+    }
+  }
+}

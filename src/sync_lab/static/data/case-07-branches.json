@@ -1,0 +1,3211 @@
+{
+  "branches": {
+    "stay": {
+      "expected_checkpoints": [
+        {
+          "action": "a1",
+          "saved_A_count": 0,
+          "view": {
+            "patient": "P1",
+            "report": "A",
+            "studies": [
+              "S1"
+            ],
+            "topic": "t1"
+          },
+          "visible": {}
+        },
+        {
+          "action": "a2",
+          "saved_A_count": 1,
+          "view": {
+            "patient": "P1",
+            "report": "A",
+            "studies": [
+              "S1"
+            ],
+            "topic": "t1"
+          },
+          "visible": {}
+        },
+        {
+          "action": "a3",
+          "saved_A_count": 1,
+          "view": {
+            "patient": "P1",
+            "report": "A",
+            "studies": [
+              "S1"
+            ],
+            "topic": "t1"
+          },
+          "visible": {}
+        },
+        {
+          "action": "a4",
+          "saved_A_count": 1,
+          "view": {
+            "patient": "P1",
+            "report": "A",
+            "studies": [
+              "S1"
+            ],
+            "topic": "t1"
+          },
+          "visible": {
+            "M1": {
+              "measurement": "M1",
+              "origin": {
+                "patient": "P1",
+                "report": "A",
+                "studies": [
+                  "S1"
+                ],
+                "topic": "t1"
+              },
+              "report": "A",
+              "resource": {
+                "code": {
+                  "text": "Synthetic length"
+                },
+                "id": "M1",
+                "partOf": [
+                  {
+                    "reference": "ImagingStudy/S1"
+                  }
+                ],
+                "resourceType": "Observation",
+                "status": "preliminary",
+                "subject": {
+                  "reference": "Patient/P1"
+                },
+                "valueQuantity": {
+                  "unit": "mm",
+                  "value": 7
+                }
+              },
+              "unit": "mm",
+              "value": 7
+            }
+          }
+        },
+        {
+          "action": "a5",
+          "saved_A_count": 1,
+          "view": {
+            "patient": "P1",
+            "report": "A",
+            "studies": [
+              "S1"
+            ],
+            "topic": "t1"
+          },
+          "visible": {
+            "M1": {
+              "measurement": "M1",
+              "origin": {
+                "patient": "P1",
+                "report": "A",
+                "studies": [
+                  "S1"
+                ],
+                "topic": "t1"
+              },
+              "report": "A",
+              "resource": {
+                "code": {
+                  "text": "Synthetic length"
+                },
+                "id": "M1",
+                "partOf": [
+                  {
+                    "reference": "ImagingStudy/S1"
+                  }
+                ],
+                "resourceType": "Observation",
+                "status": "preliminary",
+                "subject": {
+                  "reference": "Patient/P1"
+                },
+                "valueQuantity": {
+                  "unit": "mm",
+                  "value": 7
+                }
+              },
+              "unit": "mm",
+              "value": 7
+            }
+          }
+        },
+        {
+          "action": "a6",
+          "saved_A_count": 1,
+          "view": {
+            "patient": "P1",
+            "report": "A",
+            "studies": [
+              "S1"
+            ],
+            "topic": "t1"
+          },
+          "visible": {
+            "M1": {
+              "measurement": "M1",
+              "origin": {
+                "patient": "P1",
+                "report": "A",
+                "studies": [
+                  "S1"
+                ],
+                "topic": "t1"
+              },
+              "report": "A",
+              "resource": {
+                "code": {
+                  "text": "Synthetic length"
+                },
+                "id": "M1",
+                "partOf": [
+                  {
+                    "reference": "ImagingStudy/S1"
+                  }
+                ],
+                "resourceType": "Observation",
+                "status": "preliminary",
+                "subject": {
+                  "reference": "Patient/P1"
+                },
+                "valueQuantity": {
+                  "unit": "mm",
+                  "value": 7
+                }
+              },
+              "unit": "mm",
+              "value": 7
+            }
+          }
+        }
+      ],
+      "modes": {
+        "guarded": {
+          "events": [
+            {
+              "action": "a1",
+              "event_id": "evt-a1",
+              "phase": "receipt",
+              "sequence": 1,
+              "state": {
+                "generation": 1,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-01",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a1",
+              "label": "Open A",
+              "phase": "checkpoint",
+              "saved": {},
+              "saved_reports": {
+                "A": {}
+              },
+              "sequence": 2,
+              "state": {
+                "generation": 1,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-01",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a2",
+              "event_id": "evt-a2",
+              "phase": "receipt",
+              "sequence": 3,
+              "state": {
+                "generation": 1,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-02",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a2",
+              "label": "Save A/M1 and hold display",
+              "phase": "checkpoint",
+              "saved": {
+                "M1": {
+                  "measurement": "M1",
+                  "origin": {
+                    "patient": "P1",
+                    "report": "A",
+                    "studies": [
+                      "S1"
+                    ],
+                    "topic": "t1"
+                  },
+                  "report": "A",
+                  "resource": {
+                    "code": {
+                      "text": "Synthetic length"
+                    },
+                    "id": "M1",
+                    "partOf": [
+                      {
+                        "reference": "ImagingStudy/S1"
+                      }
+                    ],
+                    "resourceType": "Observation",
+                    "status": "preliminary",
+                    "subject": {
+                      "reference": "Patient/P1"
+                    },
+                    "valueQuantity": {
+                      "unit": "mm",
+                      "value": 7
+                    }
+                  },
+                  "unit": "mm",
+                  "value": 7
+                }
+              },
+              "saved_reports": {
+                "A": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                }
+              },
+              "sequence": 4,
+              "state": {
+                "generation": 1,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-02",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a3",
+              "label": "Stay on A",
+              "phase": "checkpoint",
+              "saved": {
+                "M1": {
+                  "measurement": "M1",
+                  "origin": {
+                    "patient": "P1",
+                    "report": "A",
+                    "studies": [
+                      "S1"
+                    ],
+                    "topic": "t1"
+                  },
+                  "report": "A",
+                  "resource": {
+                    "code": {
+                      "text": "Synthetic length"
+                    },
+                    "id": "M1",
+                    "partOf": [
+                      {
+                        "reference": "ImagingStudy/S1"
+                      }
+                    ],
+                    "resourceType": "Observation",
+                    "status": "preliminary",
+                    "subject": {
+                      "reference": "Patient/P1"
+                    },
+                    "valueQuantity": {
+                      "unit": "mm",
+                      "value": 7
+                    }
+                  },
+                  "unit": "mm",
+                  "value": 7
+                }
+              },
+              "saved_reports": {
+                "A": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                }
+              },
+              "sequence": 5,
+              "state": {
+                "generation": 1,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-02",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a4",
+              "event_id": "evt-a2",
+              "measurement": "M1",
+              "origin": {
+                "patient": "P1",
+                "report": "A",
+                "studies": [
+                  "S1"
+                ],
+                "topic": "t1"
+              },
+              "origin_generation": 1,
+              "origin_session": 0,
+              "phase": "callback",
+              "reason": "applied",
+              "result": "applied",
+              "revision": 1,
+              "sequence": 6,
+              "source_action": "a2",
+              "view": {
+                "patient": "P1",
+                "report": "A",
+                "studies": [
+                  "S1"
+                ],
+                "topic": "t1"
+              },
+              "view_generation": 1,
+              "view_session": 0
+            },
+            {
+              "action": "a4",
+              "label": "Release the original A callback",
+              "phase": "checkpoint",
+              "saved": {
+                "M1": {
+                  "measurement": "M1",
+                  "origin": {
+                    "patient": "P1",
+                    "report": "A",
+                    "studies": [
+                      "S1"
+                    ],
+                    "topic": "t1"
+                  },
+                  "report": "A",
+                  "resource": {
+                    "code": {
+                      "text": "Synthetic length"
+                    },
+                    "id": "M1",
+                    "partOf": [
+                      {
+                        "reference": "ImagingStudy/S1"
+                      }
+                    ],
+                    "resourceType": "Observation",
+                    "status": "preliminary",
+                    "subject": {
+                      "reference": "Patient/P1"
+                    },
+                    "valueQuantity": {
+                      "unit": "mm",
+                      "value": 7
+                    }
+                  },
+                  "unit": "mm",
+                  "value": 7
+                }
+              },
+              "saved_reports": {
+                "A": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                }
+              },
+              "sequence": 7,
+              "state": {
+                "generation": 1,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-02",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                },
+                "warning": ""
+              }
+            },
+            {
+              "action": "a5",
+              "label": "Keep A open",
+              "phase": "checkpoint",
+              "saved": {
+                "M1": {
+                  "measurement": "M1",
+                  "origin": {
+                    "patient": "P1",
+                    "report": "A",
+                    "studies": [
+                      "S1"
+                    ],
+                    "topic": "t1"
+                  },
+                  "report": "A",
+                  "resource": {
+                    "code": {
+                      "text": "Synthetic length"
+                    },
+                    "id": "M1",
+                    "partOf": [
+                      {
+                        "reference": "ImagingStudy/S1"
+                      }
+                    ],
+                    "resourceType": "Observation",
+                    "status": "preliminary",
+                    "subject": {
+                      "reference": "Patient/P1"
+                    },
+                    "valueQuantity": {
+                      "unit": "mm",
+                      "value": 7
+                    }
+                  },
+                  "unit": "mm",
+                  "value": 7
+                }
+              },
+              "saved_reports": {
+                "A": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                }
+              },
+              "sequence": 8,
+              "state": {
+                "generation": 1,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-02",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                },
+                "warning": ""
+              }
+            },
+            {
+              "action": "a6",
+              "event_id": "evt-a6",
+              "phase": "receipt",
+              "sequence": 9,
+              "state": {
+                "generation": 2,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-03",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                },
+                "warning": ""
+              }
+            },
+            {
+              "action": "a6",
+              "label": "Explicitly reopen A from saved content",
+              "phase": "checkpoint",
+              "saved": {
+                "M1": {
+                  "measurement": "M1",
+                  "origin": {
+                    "patient": "P1",
+                    "report": "A",
+                    "studies": [
+                      "S1"
+                    ],
+                    "topic": "t1"
+                  },
+                  "report": "A",
+                  "resource": {
+                    "code": {
+                      "text": "Synthetic length"
+                    },
+                    "id": "M1",
+                    "partOf": [
+                      {
+                        "reference": "ImagingStudy/S1"
+                      }
+                    ],
+                    "resourceType": "Observation",
+                    "status": "preliminary",
+                    "subject": {
+                      "reference": "Patient/P1"
+                    },
+                    "valueQuantity": {
+                      "unit": "mm",
+                      "value": 7
+                    }
+                  },
+                  "unit": "mm",
+                  "value": 7
+                }
+              },
+              "saved_reports": {
+                "A": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                }
+              },
+              "sequence": 10,
+              "state": {
+                "generation": 2,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-03",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                },
+                "warning": ""
+              }
+            }
+          ],
+          "verdict": {
+            "callback_attempts": 1,
+            "checkpoints": 6,
+            "complete": true,
+            "correct": true,
+            "display_mismatches": 0,
+            "duplicate_effects": 0,
+            "first_divergence": null,
+            "measurable": true,
+            "missing": [],
+            "progress": true,
+            "safe": true,
+            "scheduled_fault_seen": true,
+            "trace_well_formed": true,
+            "violations": [],
+            "wrong_writes": 0
+          }
+        },
+        "naive": {
+          "events": [
+            {
+              "action": "a1",
+              "event_id": "evt-a1",
+              "phase": "receipt",
+              "sequence": 1,
+              "state": {
+                "generation": 1,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-01",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a1",
+              "label": "Open A",
+              "phase": "checkpoint",
+              "saved": {},
+              "saved_reports": {
+                "A": {}
+              },
+              "sequence": 2,
+              "state": {
+                "generation": 1,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-01",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a2",
+              "event_id": "evt-a2",
+              "phase": "receipt",
+              "sequence": 3,
+              "state": {
+                "generation": 1,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-02",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a2",
+              "label": "Save A/M1 and hold display",
+              "phase": "checkpoint",
+              "saved": {
+                "M1": {
+                  "measurement": "M1",
+                  "origin": {
+                    "patient": "P1",
+                    "report": "A",
+                    "studies": [
+                      "S1"
+                    ],
+                    "topic": "t1"
+                  },
+                  "report": "A",
+                  "resource": {
+                    "code": {
+                      "text": "Synthetic length"
+                    },
+                    "id": "M1",
+                    "partOf": [
+                      {
+                        "reference": "ImagingStudy/S1"
+                      }
+                    ],
+                    "resourceType": "Observation",
+                    "status": "preliminary",
+                    "subject": {
+                      "reference": "Patient/P1"
+                    },
+                    "valueQuantity": {
+                      "unit": "mm",
+                      "value": 7
+                    }
+                  },
+                  "unit": "mm",
+                  "value": 7
+                }
+              },
+              "saved_reports": {
+                "A": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                }
+              },
+              "sequence": 4,
+              "state": {
+                "generation": 1,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-02",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a3",
+              "label": "Stay on A",
+              "phase": "checkpoint",
+              "saved": {
+                "M1": {
+                  "measurement": "M1",
+                  "origin": {
+                    "patient": "P1",
+                    "report": "A",
+                    "studies": [
+                      "S1"
+                    ],
+                    "topic": "t1"
+                  },
+                  "report": "A",
+                  "resource": {
+                    "code": {
+                      "text": "Synthetic length"
+                    },
+                    "id": "M1",
+                    "partOf": [
+                      {
+                        "reference": "ImagingStudy/S1"
+                      }
+                    ],
+                    "resourceType": "Observation",
+                    "status": "preliminary",
+                    "subject": {
+                      "reference": "Patient/P1"
+                    },
+                    "valueQuantity": {
+                      "unit": "mm",
+                      "value": 7
+                    }
+                  },
+                  "unit": "mm",
+                  "value": 7
+                }
+              },
+              "saved_reports": {
+                "A": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                }
+              },
+              "sequence": 5,
+              "state": {
+                "generation": 1,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-02",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a4",
+              "event_id": "evt-a2",
+              "measurement": "M1",
+              "origin": {
+                "patient": "P1",
+                "report": "A",
+                "studies": [
+                  "S1"
+                ],
+                "topic": "t1"
+              },
+              "origin_generation": 1,
+              "origin_session": 0,
+              "phase": "callback",
+              "reason": "applied",
+              "result": "applied",
+              "revision": 1,
+              "sequence": 6,
+              "source_action": "a2",
+              "view": {
+                "patient": "P1",
+                "report": "A",
+                "studies": [
+                  "S1"
+                ],
+                "topic": "t1"
+              },
+              "view_generation": 1,
+              "view_session": 0
+            },
+            {
+              "action": "a4",
+              "label": "Release the original A callback",
+              "phase": "checkpoint",
+              "saved": {
+                "M1": {
+                  "measurement": "M1",
+                  "origin": {
+                    "patient": "P1",
+                    "report": "A",
+                    "studies": [
+                      "S1"
+                    ],
+                    "topic": "t1"
+                  },
+                  "report": "A",
+                  "resource": {
+                    "code": {
+                      "text": "Synthetic length"
+                    },
+                    "id": "M1",
+                    "partOf": [
+                      {
+                        "reference": "ImagingStudy/S1"
+                      }
+                    ],
+                    "resourceType": "Observation",
+                    "status": "preliminary",
+                    "subject": {
+                      "reference": "Patient/P1"
+                    },
+                    "valueQuantity": {
+                      "unit": "mm",
+                      "value": 7
+                    }
+                  },
+                  "unit": "mm",
+                  "value": 7
+                }
+              },
+              "saved_reports": {
+                "A": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                }
+              },
+              "sequence": 7,
+              "state": {
+                "generation": 1,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-02",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                },
+                "warning": ""
+              }
+            },
+            {
+              "action": "a5",
+              "label": "Keep A open",
+              "phase": "checkpoint",
+              "saved": {
+                "M1": {
+                  "measurement": "M1",
+                  "origin": {
+                    "patient": "P1",
+                    "report": "A",
+                    "studies": [
+                      "S1"
+                    ],
+                    "topic": "t1"
+                  },
+                  "report": "A",
+                  "resource": {
+                    "code": {
+                      "text": "Synthetic length"
+                    },
+                    "id": "M1",
+                    "partOf": [
+                      {
+                        "reference": "ImagingStudy/S1"
+                      }
+                    ],
+                    "resourceType": "Observation",
+                    "status": "preliminary",
+                    "subject": {
+                      "reference": "Patient/P1"
+                    },
+                    "valueQuantity": {
+                      "unit": "mm",
+                      "value": 7
+                    }
+                  },
+                  "unit": "mm",
+                  "value": 7
+                }
+              },
+              "saved_reports": {
+                "A": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                }
+              },
+              "sequence": 8,
+              "state": {
+                "generation": 1,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-02",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                },
+                "warning": ""
+              }
+            },
+            {
+              "action": "a6",
+              "event_id": "evt-a6",
+              "phase": "receipt",
+              "sequence": 9,
+              "state": {
+                "generation": 2,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-03",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                },
+                "warning": ""
+              }
+            },
+            {
+              "action": "a6",
+              "label": "Explicitly reopen A from saved content",
+              "phase": "checkpoint",
+              "saved": {
+                "M1": {
+                  "measurement": "M1",
+                  "origin": {
+                    "patient": "P1",
+                    "report": "A",
+                    "studies": [
+                      "S1"
+                    ],
+                    "topic": "t1"
+                  },
+                  "report": "A",
+                  "resource": {
+                    "code": {
+                      "text": "Synthetic length"
+                    },
+                    "id": "M1",
+                    "partOf": [
+                      {
+                        "reference": "ImagingStudy/S1"
+                      }
+                    ],
+                    "resourceType": "Observation",
+                    "status": "preliminary",
+                    "subject": {
+                      "reference": "Patient/P1"
+                    },
+                    "valueQuantity": {
+                      "unit": "mm",
+                      "value": 7
+                    }
+                  },
+                  "unit": "mm",
+                  "value": 7
+                }
+              },
+              "saved_reports": {
+                "A": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                }
+              },
+              "sequence": 10,
+              "state": {
+                "generation": 2,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-03",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                },
+                "warning": ""
+              }
+            }
+          ],
+          "verdict": {
+            "callback_attempts": 1,
+            "checkpoints": 6,
+            "complete": true,
+            "correct": true,
+            "display_mismatches": 0,
+            "duplicate_effects": 0,
+            "first_divergence": null,
+            "measurable": true,
+            "missing": [],
+            "progress": true,
+            "safe": true,
+            "scheduled_fault_seen": true,
+            "trace_well_formed": true,
+            "violations": [],
+            "wrong_writes": 0
+          }
+        }
+      }
+    },
+    "switch": {
+      "expected_checkpoints": [
+        {
+          "action": "a1",
+          "saved_A_count": 0,
+          "view": {
+            "patient": "P1",
+            "report": "A",
+            "studies": [
+              "S1"
+            ],
+            "topic": "t1"
+          },
+          "visible": {}
+        },
+        {
+          "action": "a2",
+          "saved_A_count": 1,
+          "view": {
+            "patient": "P1",
+            "report": "A",
+            "studies": [
+              "S1"
+            ],
+            "topic": "t1"
+          },
+          "visible": {}
+        },
+        {
+          "action": "a3",
+          "saved_A_count": 1,
+          "view": {
+            "patient": "P1",
+            "report": "B",
+            "studies": [
+              "S2"
+            ],
+            "topic": "t1"
+          },
+          "visible": {}
+        },
+        {
+          "action": "a4",
+          "saved_A_count": 1,
+          "view": {
+            "patient": "P1",
+            "report": "B",
+            "studies": [
+              "S2"
+            ],
+            "topic": "t1"
+          },
+          "visible": {}
+        },
+        {
+          "action": "a5",
+          "saved_A_count": 1,
+          "view": null,
+          "visible": {}
+        },
+        {
+          "action": "a6",
+          "saved_A_count": 1,
+          "view": {
+            "patient": "P1",
+            "report": "A",
+            "studies": [
+              "S1"
+            ],
+            "topic": "t1"
+          },
+          "visible": {
+            "M1": {
+              "measurement": "M1",
+              "origin": {
+                "patient": "P1",
+                "report": "A",
+                "studies": [
+                  "S1"
+                ],
+                "topic": "t1"
+              },
+              "report": "A",
+              "resource": {
+                "code": {
+                  "text": "Synthetic length"
+                },
+                "id": "M1",
+                "partOf": [
+                  {
+                    "reference": "ImagingStudy/S1"
+                  }
+                ],
+                "resourceType": "Observation",
+                "status": "preliminary",
+                "subject": {
+                  "reference": "Patient/P1"
+                },
+                "valueQuantity": {
+                  "unit": "mm",
+                  "value": 7
+                }
+              },
+              "unit": "mm",
+              "value": 7
+            }
+          }
+        }
+      ],
+      "modes": {
+        "guarded": {
+          "events": [
+            {
+              "action": "a1",
+              "event_id": "evt-a1",
+              "phase": "receipt",
+              "sequence": 1,
+              "state": {
+                "generation": 1,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-01",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a1",
+              "label": "Open A",
+              "phase": "checkpoint",
+              "saved": {},
+              "saved_reports": {
+                "A": {}
+              },
+              "sequence": 2,
+              "state": {
+                "generation": 1,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-01",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a2",
+              "event_id": "evt-a2",
+              "phase": "receipt",
+              "sequence": 3,
+              "state": {
+                "generation": 1,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-02",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a2",
+              "label": "Save A/M1 and hold display",
+              "phase": "checkpoint",
+              "saved": {
+                "M1": {
+                  "measurement": "M1",
+                  "origin": {
+                    "patient": "P1",
+                    "report": "A",
+                    "studies": [
+                      "S1"
+                    ],
+                    "topic": "t1"
+                  },
+                  "report": "A",
+                  "resource": {
+                    "code": {
+                      "text": "Synthetic length"
+                    },
+                    "id": "M1",
+                    "partOf": [
+                      {
+                        "reference": "ImagingStudy/S1"
+                      }
+                    ],
+                    "resourceType": "Observation",
+                    "status": "preliminary",
+                    "subject": {
+                      "reference": "Patient/P1"
+                    },
+                    "valueQuantity": {
+                      "unit": "mm",
+                      "value": 7
+                    }
+                  },
+                  "unit": "mm",
+                  "value": 7
+                }
+              },
+              "saved_reports": {
+                "A": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                }
+              },
+              "sequence": 4,
+              "state": {
+                "generation": 1,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-02",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a3",
+              "event_id": "evt-a3",
+              "phase": "receipt",
+              "sequence": 5,
+              "state": {
+                "generation": 2,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-03",
+                "view": {
+                  "patient": "P1",
+                  "report": "B",
+                  "studies": [
+                    "S2"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a3",
+              "label": "Switch to B",
+              "phase": "checkpoint",
+              "saved": {},
+              "saved_reports": {
+                "A": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                },
+                "B": {}
+              },
+              "sequence": 6,
+              "state": {
+                "generation": 2,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-03",
+                "view": {
+                  "patient": "P1",
+                  "report": "B",
+                  "studies": [
+                    "S2"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a4",
+              "event_id": "evt-a2",
+              "measurement": "M1",
+              "origin": {
+                "patient": "P1",
+                "report": "A",
+                "studies": [
+                  "S1"
+                ],
+                "topic": "t1"
+              },
+              "origin_generation": 1,
+              "origin_session": 0,
+              "phase": "callback",
+              "reason": "view_changed",
+              "result": "blocked",
+              "revision": 1,
+              "sequence": 7,
+              "source_action": "a2",
+              "view": {
+                "patient": "P1",
+                "report": "B",
+                "studies": [
+                  "S2"
+                ],
+                "topic": "t1"
+              },
+              "view_generation": 2,
+              "view_session": 0
+            },
+            {
+              "action": "a4",
+              "label": "Release the original A callback",
+              "phase": "checkpoint",
+              "saved": {},
+              "saved_reports": {
+                "A": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                },
+                "B": {}
+              },
+              "sequence": 8,
+              "state": {
+                "generation": 2,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-03",
+                "view": {
+                  "patient": "P1",
+                  "report": "B",
+                  "studies": [
+                    "S2"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a5",
+              "event_id": "evt-a5",
+              "phase": "receipt",
+              "sequence": 9,
+              "state": {
+                "generation": 3,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-04",
+                "view": null,
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a5",
+              "label": "Close B",
+              "phase": "checkpoint",
+              "saved": {},
+              "saved_reports": {
+                "A": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                }
+              },
+              "sequence": 10,
+              "state": {
+                "generation": 3,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-04",
+                "view": null,
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a6",
+              "event_id": "evt-a6",
+              "phase": "receipt",
+              "sequence": 11,
+              "state": {
+                "generation": 4,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-05",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                },
+                "warning": ""
+              }
+            },
+            {
+              "action": "a6",
+              "label": "Explicitly reopen A from saved content",
+              "phase": "checkpoint",
+              "saved": {
+                "M1": {
+                  "measurement": "M1",
+                  "origin": {
+                    "patient": "P1",
+                    "report": "A",
+                    "studies": [
+                      "S1"
+                    ],
+                    "topic": "t1"
+                  },
+                  "report": "A",
+                  "resource": {
+                    "code": {
+                      "text": "Synthetic length"
+                    },
+                    "id": "M1",
+                    "partOf": [
+                      {
+                        "reference": "ImagingStudy/S1"
+                      }
+                    ],
+                    "resourceType": "Observation",
+                    "status": "preliminary",
+                    "subject": {
+                      "reference": "Patient/P1"
+                    },
+                    "valueQuantity": {
+                      "unit": "mm",
+                      "value": 7
+                    }
+                  },
+                  "unit": "mm",
+                  "value": 7
+                }
+              },
+              "saved_reports": {
+                "A": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                }
+              },
+              "sequence": 12,
+              "state": {
+                "generation": 4,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-05",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                },
+                "warning": ""
+              }
+            }
+          ],
+          "verdict": {
+            "callback_attempts": 1,
+            "checkpoints": 6,
+            "complete": true,
+            "correct": true,
+            "display_mismatches": 0,
+            "duplicate_effects": 0,
+            "first_divergence": null,
+            "measurable": true,
+            "missing": [],
+            "progress": true,
+            "safe": true,
+            "scheduled_fault_seen": true,
+            "trace_well_formed": true,
+            "violations": [],
+            "wrong_writes": 0
+          }
+        },
+        "naive": {
+          "events": [
+            {
+              "action": "a1",
+              "event_id": "evt-a1",
+              "phase": "receipt",
+              "sequence": 1,
+              "state": {
+                "generation": 1,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-01",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a1",
+              "label": "Open A",
+              "phase": "checkpoint",
+              "saved": {},
+              "saved_reports": {
+                "A": {}
+              },
+              "sequence": 2,
+              "state": {
+                "generation": 1,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-01",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a2",
+              "event_id": "evt-a2",
+              "phase": "receipt",
+              "sequence": 3,
+              "state": {
+                "generation": 1,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-02",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a2",
+              "label": "Save A/M1 and hold display",
+              "phase": "checkpoint",
+              "saved": {
+                "M1": {
+                  "measurement": "M1",
+                  "origin": {
+                    "patient": "P1",
+                    "report": "A",
+                    "studies": [
+                      "S1"
+                    ],
+                    "topic": "t1"
+                  },
+                  "report": "A",
+                  "resource": {
+                    "code": {
+                      "text": "Synthetic length"
+                    },
+                    "id": "M1",
+                    "partOf": [
+                      {
+                        "reference": "ImagingStudy/S1"
+                      }
+                    ],
+                    "resourceType": "Observation",
+                    "status": "preliminary",
+                    "subject": {
+                      "reference": "Patient/P1"
+                    },
+                    "valueQuantity": {
+                      "unit": "mm",
+                      "value": 7
+                    }
+                  },
+                  "unit": "mm",
+                  "value": 7
+                }
+              },
+              "saved_reports": {
+                "A": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                }
+              },
+              "sequence": 4,
+              "state": {
+                "generation": 1,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-02",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a3",
+              "event_id": "evt-a3",
+              "phase": "receipt",
+              "sequence": 5,
+              "state": {
+                "generation": 2,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-03",
+                "view": {
+                  "patient": "P1",
+                  "report": "B",
+                  "studies": [
+                    "S2"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a3",
+              "label": "Switch to B",
+              "phase": "checkpoint",
+              "saved": {},
+              "saved_reports": {
+                "A": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                },
+                "B": {}
+              },
+              "sequence": 6,
+              "state": {
+                "generation": 2,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-03",
+                "view": {
+                  "patient": "P1",
+                  "report": "B",
+                  "studies": [
+                    "S2"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a4",
+              "event_id": "evt-a2",
+              "measurement": "M1",
+              "origin": {
+                "patient": "P1",
+                "report": "A",
+                "studies": [
+                  "S1"
+                ],
+                "topic": "t1"
+              },
+              "origin_generation": 1,
+              "origin_session": 0,
+              "phase": "callback",
+              "reason": "applied",
+              "result": "applied",
+              "revision": 1,
+              "sequence": 7,
+              "source_action": "a2",
+              "view": {
+                "patient": "P1",
+                "report": "B",
+                "studies": [
+                  "S2"
+                ],
+                "topic": "t1"
+              },
+              "view_generation": 2,
+              "view_session": 0
+            },
+            {
+              "action": "a4",
+              "label": "Release the original A callback",
+              "phase": "checkpoint",
+              "saved": {},
+              "saved_reports": {
+                "A": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                },
+                "B": {}
+              },
+              "sequence": 8,
+              "state": {
+                "generation": 2,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-03",
+                "view": {
+                  "patient": "P1",
+                  "report": "B",
+                  "studies": [
+                    "S2"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                },
+                "warning": ""
+              }
+            },
+            {
+              "action": "a5",
+              "event_id": "evt-a5",
+              "phase": "receipt",
+              "sequence": 9,
+              "state": {
+                "generation": 3,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-04",
+                "view": null,
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a5",
+              "label": "Close B",
+              "phase": "checkpoint",
+              "saved": {},
+              "saved_reports": {
+                "A": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                }
+              },
+              "sequence": 10,
+              "state": {
+                "generation": 3,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-04",
+                "view": null,
+                "visible": {},
+                "warning": ""
+              }
+            },
+            {
+              "action": "a6",
+              "event_id": "evt-a6",
+              "phase": "receipt",
+              "sequence": 11,
+              "state": {
+                "generation": 4,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-05",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                },
+                "warning": ""
+              }
+            },
+            {
+              "action": "a6",
+              "label": "Explicitly reopen A from saved content",
+              "phase": "checkpoint",
+              "saved": {
+                "M1": {
+                  "measurement": "M1",
+                  "origin": {
+                    "patient": "P1",
+                    "report": "A",
+                    "studies": [
+                      "S1"
+                    ],
+                    "topic": "t1"
+                  },
+                  "report": "A",
+                  "resource": {
+                    "code": {
+                      "text": "Synthetic length"
+                    },
+                    "id": "M1",
+                    "partOf": [
+                      {
+                        "reference": "ImagingStudy/S1"
+                      }
+                    ],
+                    "resourceType": "Observation",
+                    "status": "preliminary",
+                    "subject": {
+                      "reference": "Patient/P1"
+                    },
+                    "valueQuantity": {
+                      "unit": "mm",
+                      "value": 7
+                    }
+                  },
+                  "unit": "mm",
+                  "value": 7
+                }
+              },
+              "saved_reports": {
+                "A": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                }
+              },
+              "sequence": 12,
+              "state": {
+                "generation": 4,
+                "ready": true,
+                "session": 0,
+                "validation_error": null,
+                "version": "context-version-05",
+                "view": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "visible": {
+                  "M1": {
+                    "measurement": "M1",
+                    "origin": {
+                      "patient": "P1",
+                      "report": "A",
+                      "studies": [
+                        "S1"
+                      ],
+                      "topic": "t1"
+                    },
+                    "report": "A",
+                    "resource": {
+                      "code": {
+                        "text": "Synthetic length"
+                      },
+                      "id": "M1",
+                      "partOf": [
+                        {
+                          "reference": "ImagingStudy/S1"
+                        }
+                      ],
+                      "resourceType": "Observation",
+                      "status": "preliminary",
+                      "subject": {
+                        "reference": "Patient/P1"
+                      },
+                      "valueQuantity": {
+                        "unit": "mm",
+                        "value": 7
+                      }
+                    },
+                    "unit": "mm",
+                    "value": 7
+                  }
+                },
+                "warning": ""
+              }
+            }
+          ],
+          "verdict": {
+            "callback_attempts": 1,
+            "checkpoints": 6,
+            "complete": true,
+            "correct": false,
+            "display_mismatches": 2,
+            "duplicate_effects": 0,
+            "first_divergence": {
+              "action": "a4",
+              "kind": "wrong_report_write"
+            },
+            "measurable": true,
+            "missing": [],
+            "progress": true,
+            "safe": false,
+            "scheduled_fault_seen": true,
+            "trace_well_formed": true,
+            "violations": [
+              {
+                "action": "a4",
+                "kind": "wrong_report_write"
+              },
+              {
+                "action": "a4",
+                "actual": [
+                  "M1"
+                ],
+                "expected": [],
+                "field": "visible IDs",
+                "kind": "visible_mismatch"
+              },
+              {
+                "action": "a4",
+                "actual": {
+                  "patient": "P1",
+                  "report": "A",
+                  "studies": [
+                    "S1"
+                  ],
+                  "topic": "t1"
+                },
+                "expected": {
+                  "patient": "P1",
+                  "report": "B",
+                  "studies": [
+                    "S2"
+                  ],
+                  "topic": "t1"
+                },
+                "field": "visible.M1.origin",
+                "kind": "wrong_visible_owner"
+              }
+            ],
+            "wrong_writes": 1
+          }
+        }
+      }
+    }
+  },
+  "case": "07",
+  "clock": {
+    "kind": "logical steps",
+    "unit": "action ID"
+  },
+  "provenance": {
+    "cross_lab_binding": "explicit simulated mapping; speech never creates this measurement",
+    "kind": "actual local Hub and Subscriber correctness replay",
+    "source_files": [
+      "case_branches.py",
+      "protocol.py",
+      "hub.py",
+      "subscriber.py",
+      "fixtures.py",
+      "oracle.py",
+      "switch.expected.json",
+      "stay.expected.json"
+    ],
+    "source_sha256": "8029016f2e6a14a48c702b025e7887ebf8608f9bd258d80c749cf63c6e7b6149",
+    "timed": false,
+    "version_tokens": "Opaque random tokens normalized only after real replay and independent verdict"
+  },
+  "schema_version": 1
+}
